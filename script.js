@@ -1,9 +1,13 @@
+// ==========================================
+// INICIALIZACIÓN Y VARIABLES GLOBALES
+// ==========================================
 const map = L.map('map', {
     zoomControl: window.innerWidth > 767 
 }).setView([-34.262, -62.710], 15); 
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '©OpenStreetMap'
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors',
+    maxZoom: 19
 }).addTo(map);
 
 if(window.innerWidth <= 767) {
@@ -20,6 +24,7 @@ let todasLasLecturas = [];
 let capaPuntosMapa = null;    
 let filtroMunicipalActivo = false; 
 
+// Helpers generales
 const buscarClaveAnio = (obj) => {
     return Object.keys(obj).find(k => k.toLowerCase().includes("liq-a")) || "Liq-Año";
 };
@@ -81,16 +86,18 @@ fetch('lecturas.geojson')
         periodosUnicos.sort((a, b) => a.anio - b.anio || a.cuota - b.cuota);
 
         const select = document.getElementById('select-periodo');
-        select.innerHTML = '';
-        periodosUnicos.forEach(p => {
-            const opt = document.createElement('option');
-            opt.value = `${p.cuota}|${p.anio}`;
-            opt.innerText = p.texto;
-            select.appendChild(opt);
-        });
-        
-        if (periodosUnicos.length > 0) {
-            select.value = `${periodosUnicos[periodosUnicos.length-1].cuota}|${periodosUnicos[periodosUnicos.length-1].anio}`;
+        if (select) {
+            select.innerHTML = '';
+            periodosUnicos.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = `${p.cuota}|${p.anio}`;
+                opt.innerText = p.texto;
+                select.appendChild(opt);
+            });
+            
+            if (periodosUnicos.length > 0) {
+                select.value = `${periodosUnicos[periodosUnicos.length-1].cuota}|${periodosUnicos[periodosUnicos.length-1].anio}`;
+            }
         }
 
         actualizarPuntosPorMes();
@@ -101,21 +108,23 @@ fetch('lecturas.geojson')
 function toggleFiltroMunicipal() {
     filtroMunicipalActivo = !filtroMunicipalActivo;
     const btn = document.getElementById('btn-filtro-municipal');
-    if (filtroMunicipalActivo) {
-        btn.classList.add('activo');
-    } else {
-        btn.classList.remove('activo');
+    if (btn) {
+        if (filtroMunicipalActivo) {
+            btn.classList.add('activo');
+        } else {
+            btn.classList.remove('activo');
+        }
     }
     actualizarPuntosPorMes();
 }
 
 // ==========================================
-// 2. REFRESCAR PUNTOS MAPA
+// 2. REFRESCAR PUNTOS EN EL MAPA
 // ==========================================
 function actualizarPuntosPorMes() {
-    const periodoSeleccionado = document.getElementById('select-periodo').value;
-    if (!periodoSeleccionado) return;
-    const [cuota, anio] = periodoSeleccionado.split('|');
+    const selectElem = document.getElementById('select-periodo');
+    if (!selectElem || !selectElem.value) return;
+    const [cuota, anio] = selectElem.value.split('|');
 
     if (capaPuntosMapa) {
         map.removeLayer(capaPuntosMapa);
@@ -150,8 +159,13 @@ function actualizarPuntosPorMes() {
         let marcador;
 
         if (esMunicipal) {
-            const tamanoEscudo = esTop10 ? 24 : 20;
-            const colorResplandor = esTop10 ? "#e67e22" : "#5dade2"; 
+            const tamanoEscudo = esTop10 ? 26 : 20;
+            const colorResplandor = esTop10 ? "#e74c3c" : "#1f78b4";
+            
+            // Si es Top 10, aplicamos la animación CSS de latido al contenedor del escudo
+            const estiloLatido = esTop10 
+                ? "animation: latido-rojo 1.2s infinite ease-in-out; border: 2px solid #e74c3c;" 
+                : "border: 1px solid #1f78b4;";
 
             const HTMLEscudoEsfumado = L.divIcon({
                 html: `<div style="
@@ -163,25 +177,44 @@ function actualizarPuntosPorMes() {
                             overflow: hidden; 
                             display: flex; 
                             align-items: center; 
-                            justify-content: center;">
-                        <img src="logo.png" style="width: 90%; height: 90%; object-fit: contain;" />
+                            justify-content: center;
+                            ${estiloLatido}">
+                        <img src="logo.png" style="width: 85%; height: 85%; object-fit: contain;" />
                        </div>`,
-                className: 'marcador-escudo-esfumado',
+                className: esTop10 ? 'marcador-escudo-top10' : 'marcador-escudo-estandar',
                 iconSize: [tamanoEscudo, tamanoEscudo],
                 iconAnchor: [tamanoEscudo / 2, tamanoEscudo / 2]
             });
 
             marcador = L.marker(latlng, { icon: HTMLEscudoEsfumado });
         } else {
-            const radioCentro = esTop10 ? 9 : 6;
-            const colorFinal = esTop10 ? "#e67e22" : "#5dade2"; 
-            marcador = L.circleMarker(latlng, {
-                radius: radioCentro,
-                fillColor: colorFinal,
-                color: "#fff",
-                weight: 1.5,
-                fillOpacity: 0.85
-            });
+            if (esTop10) {
+                // Marcador ROJO latiente para grandes consumidores comunes
+                const HTMLLatidoRojo = L.divIcon({
+                    html: `<div style="
+                                width: 14px;
+                                height: 14px;
+                                background-color: #e74c3c;
+                                border: 2px solid #ffffff;
+                                border-radius: 50%;
+                                box-shadow: 0 0 8px #e74c3c;
+                                animation: latido-rojo 1.2s infinite ease-in-out;
+                            "></div>`,
+                    className: 'marcador-top10-rojo',
+                    iconSize: [14, 14],
+                    iconAnchor: [7, 7]
+                });
+                marcador = L.marker(latlng, { icon: HTMLLatidoRojo });
+            } else {
+                // Marcador AZUL intenso para medidores normales
+                marcador = L.circleMarker(latlng, {
+                    radius: 6,
+                    fillColor: "#1f78b4",
+                    color: "#ffffff",
+                    weight: 1.5,
+                    fillOpacity: 0.9
+                });
+            }
         }
 
         marcador.on('click', () => mostrarFicha(feature.properties));
@@ -192,11 +225,12 @@ function actualizarPuntosPorMes() {
 }
 
 // ==========================================
-// 3. CONFIGURACIÓN DEL BUSCADOR
+// 3. BUSCADOR
 // ==========================================
 function configurarBuscador() {
     const input = document.getElementById('input-busqueda');
     const resultados = document.getElementById('resultados-busqueda');
+    if (!input || !resultados) return;
 
     input.addEventListener('input', (e) => {
         const val = e.target.value.toLowerCase();
@@ -236,7 +270,7 @@ function configurarBuscador() {
 }
 
 // ==========================================
-// 4. FICHA DE MEDIDOR Y LOGICA DE DATOS
+// 4. FICHA DE MEDIDOR Y GRÁFICOS
 // ==========================================
 function mostrarFicha(prop) {
     document.getElementById('ficha-medidor').style.display = 'block';
@@ -246,7 +280,10 @@ function mostrarFicha(prop) {
     document.getElementById('titulo-medidor').innerText = "Cuenta: " + idCuenta;
     document.getElementById('info-domicilio').innerText = extraerDireccion(prop);
     
-    const periodoSeleccionado = document.getElementById('select-periodo').value;
+    const selectElem = document.getElementById('select-periodo');
+    const periodoSeleccionado = selectElem ? selectElem.value : '';
+    if (!periodoSeleccionado) return;
+
     const [cuotaActiva, anioActivo] = periodoSeleccionado.split('|');
 
     const registrosIndiv = todasLasLecturas.filter(p => String(p.Padron).trim() === idCuenta);
@@ -342,7 +379,7 @@ function dibujarGrafico(labels, datos) {
             labels: labels,
             datasets: [{
                 data: datos,
-                backgroundColor: 'rgba(52, 152, 219, 0.75)',
+                backgroundColor: 'rgba(41, 128, 185, 0.75)',
                 borderColor: '#2980b9',
                 borderWidth: 1,
                 borderRadius: 4,
@@ -361,32 +398,26 @@ function dibujarGrafico(labels, datos) {
     });
 }
 
-// ==========================================
-// FUNCIONES PARA EL GRÁFICO MAXI CENTRADO (CON REPLICA DE DATOS)
-// ==========================================
 function abrirMaxiGrafico() {
     if (!ultimoLabels || ultimoLabels.length === 0) return; 
     
     document.getElementById('modal-grafico-maxi').style.display = 'flex';
     
-    // Réplica exacta de textos e indicadores
     document.getElementById('titulo-grafico-maxi').innerText = document.getElementById('titulo-medidor').innerText;
     document.getElementById('subtitulo-grafico-maxi').innerText = document.getElementById('info-domicilio').innerText;
     document.getElementById('indicador-tendencia-maxi').innerHTML = document.getElementById('indicador-tendencia').innerHTML;
     
-    // Réplica exacta de datos técnicos
     document.getElementById('lbl-medidor-maxi').innerText = document.getElementById('lbl-medidor').innerText;
     document.getElementById('lbl-lectura-maxi').innerText = document.getElementById('lbl-lectura').innerText;
     document.getElementById('lbl-consumo-maxi').innerText = document.getElementById('lbl-consumo').innerText;
     document.getElementById('lbl-periodo-nombre-maxi').innerText = document.getElementById('lbl-periodo-nombre').innerText;
     
-    // Réplica de bloque de observaciones si existieran
     const obsOrigen = document.getElementById('bloque-observacion');
     const obsDestino = document.getElementById('bloque-observacion-maxi');
-    if(obsOrigen.style.display === 'block') {
+    if(obsOrigen && obsOrigen.style.display === 'block') {
         document.getElementById('lbl-observacion-maxi').innerText = document.getElementById('lbl-observacion').innerText;
         obsDestino.style.display = 'block';
-    } else {
+    } else if (obsDestino) {
         obsDestino.style.display = 'none';
     }
 
@@ -447,200 +478,312 @@ function cerrarMaxiGrafico() {
 }
 
 // ==========================================
-// 5. VISTAS PREVIAS Y EXPORTACIÓN A PDF
+// 5. REPORTES, VISTAS PREVIAS Y EXPORTACIÓN
 // ==========================================
-function verVistaPrevia() {
-    const periodo = document.getElementById('select-periodo').value;
-    if (!periodo) return;
-    const [cuota, anio] = periodo.split('|');
-    const soloMunicipales = document.getElementById('chk-reporte-municipal').checked;
 
-    let filtrados = todasLasLecturas.filter(r => String(r["Liq-Cuota"]) === cuota && String(r[buscarClaveAnio(r)]) === anio);
-    
+// Reporte 1: Consumos por Período
+function verVistaPrevia() {
+    const selectElem = document.getElementById('select-periodo');
+    if (!selectElem || !selectElem.value) return;
+    const [cuota, anio] = selectElem.value.split('|');
+
+    const soloMunicipales = document.getElementById('chk-reporte-municipal') ? 
+        document.getElementById('chk-reporte-municipal').checked : false;
+
+    let lecturasFiltradas = todasLasLecturas.filter(r => 
+        String(r["Liq-Cuota"]) === cuota && String(r[buscarClaveAnio(r)]) === anio
+    );
+
     if (soloMunicipales) {
-        filtrados = filtrados.filter(r => String(r["Dep-Munic"]).toUpperCase() === "SI");
+        lecturasFiltradas = lecturasFiltradas.filter(r => String(r["Dep-Munic"]).toUpperCase() === "SI");
     }
 
-    const formatoMesLabel = formatearPeriodoISO(cuota, anio);
+    lecturasFiltradas.sort((a, b) => parseFloat(b.Consumo || 0) - parseFloat(a.Consumo || 0));
 
-    const mapaDireccionesMedidores = {};
-    datosMedidores.forEach(f => {
-        if(f.properties && f.properties.Cuenta) {
-            mapaDireccionesMedidores[String(f.properties.Cuenta).trim()] = f.properties;
-        }
-    });
+    const periodoTexto = formatearPeriodoISO(cuota, anio);
+    const subTituloFiltro = soloMunicipales ? " (Solo Municipales)" : "";
+    
+    let totalConsumoKWh = 0;
 
-    const subTituloFiltro = soloMunicipales ? " (MUNICIPALES)" : "";
-    document.getElementById('preview-titulo').innerText = `Período ${formatoMesLabel}${subTituloFiltro}`;
-    document.getElementById('resumen-texto').innerText = `Total de medidores: ${filtrados.length}`;
+    document.getElementById('preview-titulo').innerText = `Reporte de Consumos - Período ${periodoTexto}${subTituloFiltro}`;
+    document.getElementById('resumen-texto').innerText = `Total de mediciones: ${lecturasFiltradas.length}`;
 
     let htmlTabla = `<table class="tabla-preview" id="tabla-exportar">
         <thead>
             <tr>
-                <th>Padrón</th>
-                <th>Ubicación / Domicilio</th>
-                <th>Nro. Medidor</th>
-                <th>Fecha</th>
-                <th>Lectura</th>
+                <th style="text-align:left;">Padrón / Cuenta</th>
+                <th style="text-align:left;">Medidor</th>
+                <th style="text-align:right;">Lectura (kWh)</th>
                 <th style="text-align:right;">Consumo (kWh)</th>
+                <th style="text-align:center;">Dep. Municipal</th>
             </tr>
         </thead>
         <tbody>`;
 
-    let totalConsumo = 0;
-    filtrados.forEach(r => {
-        totalConsumo += parseFloat(r.Consumo || 0);
-        const idPadron = String(r.Padron).trim();
-        const medidorEncontrado = mapaDireccionesMedidores[idPadron];
-        const direccionFinal = r.Ubicacion || r.Domicilio || extraerDireccion(medidorEncontrado);
+    lecturasFiltradas.forEach(r => {
+        const padron = r.Padron || 'S/D';
+        const medidor = r["Nro-Medidor"] || 'S/D';
+        
+        const lecturaNum = parseFloat(r.Lectura || 0);
+        const consumoNum = parseFloat(r.Consumo || 0);
+        
+        totalConsumoKWh += consumoNum;
+
+        const lectura = r.Lectura ? parseInt(lecturaNum).toLocaleString() : '0';
+        const consumo = r.Consumo ? parseInt(consumoNum).toLocaleString() : '0';
+        const depMunic = String(r["Dep-Munic"] || "").toUpperCase() === "SI" ? "SÍ" : "NO";
 
         htmlTabla += `<tr>
-            <td>${r.Padron}</td>
-            <td>${direccionFinal}</td>
-            <td>${r["Nro-Medidor"] || 'S/D'}</td>
-            <td>${r.Fecha || 'S/D'}</td>
-            <td>${r.Lectura || 0}</td>
-            <td style="text-align:right; font-weight:bold;">${r.Consumo || 0}</td>
+            <td style="text-align:left;"><strong>${padron}</strong></td>
+            <td style="text-align:left;">${medidor}</td>
+            <td style="text-align:right;">${lectura}</td>
+            <td style="text-align:right;"><strong>${consumo}</strong></td>
+            <td style="text-align:center;">${depMunic}</td>
         </tr>`;
     });
 
-    htmlTabla += `<tr class="total-row">
-        <td colspan="5">TOTAL CONSUMO ENERGÉTICO</td>
-        <td style="text-align:right;">${totalConsumo.toLocaleString()} kWh</td>
-    </tr></tbody></table>`;
+    htmlTabla += `</tbody>
+        <tfoot>
+            <tr style="background-color: #f2f4f4; font-weight: bold; border-top: 2px solid #2c3e50;">
+                <td colspan="3" style="text-align:right;">TOTAL CONSUMO PERÍODO:</td>
+                <td style="text-align:right; color: #2980b9;">${Math.round(totalConsumoKWh).toLocaleString()} kWh</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>`;
 
     document.getElementById('preview-tabla-container').innerHTML = htmlTabla;
+    configurarBotonesDescarga(`Reporte_Consumos_${periodoTexto}`);
     document.getElementById('modal-reporte').style.display = 'flex';
-
-    document.getElementById('btn-descarga-final').onclick = () => {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF();
-        doc.setFontSize(15);
-        doc.text(`Reporte Mensual - Periodo ${formatoMesLabel}`, 14, 20);
-        doc.setFontSize(10);
-        doc.text(`Consumo Consolidado${subTituloFiltro}: ${totalConsumo.toLocaleString()} kWh`, 14, 27);
-        doc.autoTable({ html: '#tabla-exportar', startY: 35, theme: 'striped', headStyles: { fillColor: [44, 62, 80] } });
-        doc.save(`Reporte_Mensual_${formatoMesLabel}.pdf`);
-    };
 }
 
-function verVistaPreviaGeneral() {
-    const soloMunicipales = document.getElementById('chk-reporte-municipal').checked;
-    
-    let lecturasAProcesar = todasLasLecturas;
-    if (soloMunicipales) {
-        lecturasAProcesar = todasLasLecturas.filter(r => String(r["Dep-Munic"]).toUpperCase() === "SI");
+// Reporte 2: Listado General de Medidores (Sin Ubicación, Con Medidor)
+function verVistaPreviaListadoMedidores() {
+    if (!datosMedidores || datosMedidores.length === 0) {
+        alert("No hay datos de medidores cargados.");
+        return;
     }
 
-    const mapaMesesExistentes = {};
-    let totalGlobalConsumo = 0;
+    const soloMunicipales = document.getElementById('chk-reporte-municipal') ? 
+        document.getElementById('chk-reporte-municipal').checked : false;
 
-    lecturasAProcesar.forEach(r => {
-        const keyAnio = buscarClaveAnio(r);
-        const mLabel = formatearPeriodoISO(r["Liq-Cuota"], r[keyAnio]);
-        mapaMesesExistentes[mLabel] = { cuota: r["Liq-Cuota"], anio: r[keyAnio] };
-        totalGlobalConsumo += parseFloat(r.Consumo || 0);
-    });
+    let filtrados = datosMedidores;
+    if (soloMunicipales) {
+        filtrados = datosMedidores.filter(f => 
+            String(f.properties["Dep-Munic"] || "").toUpperCase() === "SI"
+        );
+    }
 
-    const listaMesesColumnas = Object.keys(mapaMesesExistentes).sort((a,b) => {
-        const [anioA, mesA] = a.split('-').map(Number);
-        const [anioB, mesB] = b.split('-').map(Number);
-        return anioA - anioB || mesA - mesB;
-    });
-
-    const matrizMedidores = {};
-
-    lecturasAProcesar.forEach(r => {
-        const idPadron = String(r.Padron).trim();
-        const keyAnio = buscarClaveAnio(r);
-        const mLabel = formatearPeriodoISO(r["Liq-Cuota"], r[keyAnio]);
-        const consumoVal = parseFloat(r.Consumo || 0);
-
-        if (!matrizMedidores[idPadron]) {
-            matrizMedidores[idPadron] = {
-                padron: idPadron,
-                direccion: r.Ubicacion || r.Domicilio || 'S/D',
-                medidor: r["Nro-Medidor"] || 'S/D',
-                valoresMes: {}
-            };
-        }
-        matrizMedidores[idPadron].valoresMes[mLabel] = (matrizMedidores[idPadron].valoresMes[mLabel] || 0) + consumoVal;
-    });
-
-    datosMedidores.forEach(f => {
-        const idCuenta = String(f.properties.Cuenta).trim();
-        if (matrizMedidores[idCuenta] && matrizMedidores[idCuenta].direccion === 'S/D') {
-            matrizMedidores[idCuenta].direccion = extraerDireccion(f.properties);
-        }
-    });
-
-    const medidoresLista = Object.values(matrizMedidores);
-
-    const tagTitulo = soloMunicipales ? "MUNICIPAL: " : "GLOBAL: ";
-    document.getElementById('preview-titulo').innerText = `TOTAL ${tagTitulo}${totalGlobalConsumo.toLocaleString()} kWh`;
-    document.getElementById('resumen-texto').innerText = `Matriz Mensual por Cuenta. Deslice horizontalmente para ver todos los meses.`;
+    const subTituloFiltro = soloMunicipales ? " (Solo Municipales)" : " (General)";
+    document.getElementById('preview-titulo').innerText = `Listado General de Medidores${subTituloFiltro}`;
+    document.getElementById('resumen-texto').innerText = `Total de registros: ${filtrados.length}`;
 
     let htmlTabla = `<table class="tabla-preview" id="tabla-exportar">
         <thead>
             <tr>
-                <th>Padrón</th>
-                <th>Domicilio</th>
-                <th>Medidor</th>`;
-    
-    listaMesesColumnas.forEach(mesCol => {
-        htmlTabla += `<th style="text-align:right;">${mesCol}</th>`;
-    });
-    htmlTabla += `<th style="text-align:right; background-color:#16a085; color:white;">TOTAL</th></tr></thead><tbody>`;
+                <th style="text-align:left;">Padrón / Cuenta</th>
+                <th style="text-align:left;">N° Medidor</th>
+                <th style="text-align:left;">Domicilio</th>
+                <th style="text-align:center;">Dep. Municipal</th>
+                <th style="text-align:left;">Observación</th>
+            </tr>
+        </thead>
+        <tbody>`;
 
-    const totalesPorMesCol = {};
-    listaMesesColumnas.forEach(m => totalesPorMesCol[m] = 0);
+    filtrados.forEach(f => {
+        const p = f.properties || {};
+        const padron = p.Cuenta || p.Padron || 'S/D';
+        const medidor = p["Nro-Medidor"] || p.Medidor || p.medidor || 'S/M';
+        const domicilio = p.Domicilio || 'S/D';
+        const depMunic = String(p["Dep-Munic"] || "").toUpperCase() === "SI" ? "SÍ" : "NO";
+        const observac = p.Observac || p.observac || '-';
 
-    medidoresLista.forEach(m => {
         htmlTabla += `<tr>
-            <td><strong>${m.padron}</strong></td>
-            <td>${m.direccion}</td>
-            <td>${m.medidor}</td>`;
-        
-        let sumaFilaAcumulada = 0;
-        
-        listaMesesColumnas.forEach(mesCol => {
-            const consumoCelda = m.valoresMes[mesCol] || 0;
-            sumaFilaAcumulada += consumoCelda;
-            totalesPorMesCol[mesCol] += consumoCelda;
-            
-            htmlTabla += `<td style="text-align:right;">${consumoCelda > 0 ? consumoCelda.toLocaleString() : '-'}</td>`;
-        });
-
-        htmlTabla += `<td style="text-align:right; font-weight:bold; background:#ffffff;">${sumaFilaAcumulada.toLocaleString()}</td></tr>`;
+            <td style="text-align:left;"><strong>${padron}</strong></td>
+            <td style="text-align:left;">${medidor}</td>
+            <td style="text-align:left;">${domicilio}</td>
+            <td style="text-align:center;">${depMunic}</td>
+            <td style="text-align:left;">${observac}</td>
+        </tr>`;
     });
 
-    htmlTabla += `<tr class="total-row">
-        <td colspan="3" style="text-align:right;">TOTALES:</td>`;
-    
-    listaMesesColumnas.forEach(mesCol => {
-        htmlTabla += `<td style="text-align:right;">${totalesPorMesCol[mesCol].toLocaleString()}</td>`;
-    });
-    
-    htmlTabla += `<td style="text-align:right; background-color:#2c3e50; color:white;">${totalGlobalConsumo.toLocaleString()}</td></tr></tbody></table>`;
+    htmlTabla += `</tbody></table>`;
 
     document.getElementById('preview-tabla-container').innerHTML = htmlTabla;
+    configurarBotonesDescarga(`Listado_Medidores${soloMunicipales ? '_Municipales' : ''}`);
     document.getElementById('modal-reporte').style.display = 'flex';
+}
 
-    document.getElementById('btn-descarga-final').onclick = () => {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'landscape', format: 'a4' });
-        doc.setFontSize(14);
-        doc.text(`TOTAL ${tagTitulo}${totalGlobalConsumo.toLocaleString()} kWh`, 14, 15);
-        doc.autoTable({ 
-            html: '#tabla-exportar', 
-            startY: 22, 
-            theme: 'grid', 
-            styles: { fontSize: 8, cellPadding: 2 }
+// Reporte 3: Matriz Consolidada por Medidor (Detalle por Mes y Total)
+function verVistaPreviaMatrizConsolidada() {
+    if (!todasLasLecturas || todasLasLecturas.length === 0) {
+        alert("No hay lecturas cargadas para consolidar.");
+        return;
+    }
+
+    const soloMunicipales = document.getElementById('chk-reporte-municipal') ? 
+        document.getElementById('chk-reporte-municipal').checked : false;
+
+    const mapaPeriodos = {};
+    todasLasLecturas.forEach(r => {
+        const keyAnio = buscarClaveAnio(r);
+        const anio = r[keyAnio];
+        const cuota = String(r["Liq-Cuota"]).padStart(2, '0');
+        const claveSort = `${anio}-${cuota}`;
+        mapaPeriodos[claveSort] = {
+            etiqueta: `${cuota}/${anio}`,
+            cuota: r["Liq-Cuota"],
+            anio: anio
+        };
+    });
+
+    const periodosOrdenados = Object.keys(mapaPeriodos).sort();
+    const mapaMedidores = {};
+    
+    todasLasLecturas.forEach(r => {
+        const padron = String(r.Padron || 'S/D').trim();
+        const medidor = String(r["Nro-Medidor"] || 'S/M').trim();
+        const esMuni = String(r["Dep-Munic"] || "").toUpperCase() === "SI";
+
+        if (soloMunicipales && !esMuni) return;
+
+        const idUnico = `${padron}_${medidor}`;
+
+        if (!mapaMedidores[idUnico]) {
+            mapaMedidores[idUnico] = {
+                padron: padron,
+                medidor: medidor,
+                depMunic: esMuni ? "SÍ" : "NO",
+                consumosPorPeriodo: {},
+                totalMedidor: 0
+            };
+        }
+
+        const keyAnio = buscarClaveAnio(r);
+        const anio = r[keyAnio];
+        const cuota = String(r["Liq-Cuota"]).padStart(2, '0');
+        const clavePeriodo = `${anio}-${cuota}`;
+        const consumoNum = parseFloat(r.Consumo || 0);
+
+        mapaMedidores[idUnico].consumosPorPeriodo[clavePeriodo] = consumoNum;
+        mapaMedidores[idUnico].totalMedidor += consumoNum;
+    });
+
+    const subTituloFiltro = soloMunicipales ? " (Solo Municipales)" : "";
+    document.getElementById('preview-titulo').innerText = `Matriz Consolidada de Consumos por Medidor${subTituloFiltro}`;
+    document.getElementById('resumen-texto').innerText = `Total de medidores procesados: ${Object.keys(mapaMedidores).length}`;
+
+    let htmlTabla = `<table class="tabla-preview" id="tabla-exportar">
+        <thead>
+            <tr>
+                <th style="text-align:left;">Padrón / Cuenta</th>
+                <th style="text-align:left;">N° Medidor</th>
+                <th style="text-align:center;">Dep. Municipal</th>`;
+
+    periodosOrdenados.forEach(pKey => {
+        htmlTabla += `<th style="text-align:right;">${mapaPeriodos[pKey].etiqueta}</th>`;
+    });
+
+    htmlTabla += `<th style="text-align:right; background-color: #d5dbdb;">TOTAL (kWh)</th>
+            </tr>
+        </thead>
+        <tbody>`;
+
+    const acumuladoresMensuales = {};
+    periodosOrdenados.forEach(pKey => acumuladoresMensuales[pKey] = 0);
+    let granTotalGeneral = 0;
+
+    Object.values(mapaMedidores).sort((a, b) => a.padron.localeCompare(b.padron)).forEach(item => {
+        granTotalGeneral += item.totalMedidor;
+
+        htmlTabla += `<tr>
+            <td style="text-align:left;"><strong>${item.padron}</strong></td>
+            <td style="text-align:left;">${item.medidor}</td>
+            <td style="text-align:center;">${item.depMunic}</td>`;
+
+        periodosOrdenados.forEach(pKey => {
+            const valorConsumo = item.consumosPorPeriodo[pKey];
+            if (valorConsumo !== undefined) {
+                acumuladoresMensuales[pKey] += valorConsumo;
+                htmlTabla += `<td style="text-align:right;">${Math.round(valorConsumo).toLocaleString()}</td>`;
+            } else {
+                htmlTabla += `<td style="text-align:right; color:#bdc3c7;">-</td>`;
+            }
         });
-        doc.save(`Matriz_Historica.pdf`);
-    };
+
+        htmlTabla += `<td style="text-align:right; background-color: #f4f6f7;"><strong>${Math.round(item.totalMedidor).toLocaleString()}</strong></td>
+        </tr>`;
+    });
+
+    htmlTabla += `</tbody>
+        <tfoot>
+            <tr style="background-color: #eaeded; font-weight: bold; border-top: 2px solid #2c3e50;">
+                <td colspan="3" style="text-align:right;">SUMA TOTAL MES:</td>`;
+
+    periodosOrdenados.forEach(pKey => {
+        htmlTabla += `<td style="text-align:right; color:#2980b9;">${Math.round(acumuladoresMensuales[pKey]).toLocaleString()}</td>`;
+    });
+
+    htmlTabla += `<td style="text-align:right; color:#27ae60; background-color: #d4efdf;">${Math.round(granTotalGeneral).toLocaleString()} kWh</td>
+            </tr>
+        </tfoot>
+    </table>`;
+
+    document.getElementById('preview-tabla-container').innerHTML = htmlTabla;
+    configurarBotonesDescarga(`Matriz_Medidores_Mensual${soloMunicipales ? '_Municipales' : ''}`);
+    document.getElementById('modal-reporte').style.display = 'flex';
+}
+
+// Asignador unificado de exportaciones PDF / Excel
+function configurarBotonesDescarga(nombreArchivo) {
+    const btnPdf = document.getElementById('btn-descarga-final');
+    if (btnPdf) {
+        btnPdf.onclick = () => {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'portrait', format: 'a4' });
+            
+            const titulo = document.getElementById('preview-titulo').innerText;
+            const resumen = document.getElementById('resumen-texto').innerText;
+
+            doc.setFontSize(13);
+            doc.text(titulo, 14, 15);
+            doc.setFontSize(10);
+            doc.text(resumen, 14, 21);
+            
+            doc.autoTable({ 
+                html: '#tabla-exportar', 
+                startY: 26, 
+                theme: 'striped', 
+                headStyles: { fillColor: [44, 62, 80] },
+                styles: { fontSize: 8, cellPadding: 2 }
+            });
+            doc.save(`${nombreArchivo}.pdf`);
+        };
+    }
+
+    const btnExcel = document.getElementById('btn-descarga-excel');
+    if (btnExcel) {
+        btnExcel.onclick = () => {
+            const tabla = document.getElementById('tabla-exportar');
+            if (!tabla) return;
+            const wb = XLSX.utils.table_to_book(tabla, { sheet: "Datos" });
+            XLSX.writeFile(wb, `${nombreArchivo}.xlsx`);
+        };
+    }
 }
 
 function cerrarModal() {
     document.getElementById('modal-reporte').style.display = 'none';
 }
+
+// ==========================================
+// 6. VINCULACIÓN DE FUNCIONES A WINDOW (GLOBAL)
+// ==========================================
+window.verVistaPrevia = verVistaPrevia;
+window.verVistaPreviaListadoMedidores = verVistaPreviaListadoMedidores;
+window.verVistaPreviaMatrizConsolidada = verVistaPreviaMatrizConsolidada;
+window.cerrarModal = cerrarModal;
+window.toggleFiltroMunicipal = toggleFiltroMunicipal;
+window.actualizarPuntosPorMes = actualizarPuntosPorMes;
+window.abrirMaxiGrafico = abrirMaxiGrafico;
+window.cerrarMaxiGrafico = cerrarMaxiGrafico;
