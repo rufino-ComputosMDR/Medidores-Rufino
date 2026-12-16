@@ -5,6 +5,3213 @@
     {
       "type": "Feature",
       "properties": {
+        "Padron": 1571631,
+        "Ubicacion": "CENTENARIO 90",
+        "Nro-Medidor": "DTPA00160374",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 19365,
+        "Consumo": 7931,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571620,
+        "Ubicacion": "EVA PERON 285",
+        "Nro-Medidor": "DTPA00160375",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 7872,
+        "Consumo": 3835,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571617,
+        "Ubicacion": "JUJUY 750",
+        "Nro-Medidor": "6726536",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 423,
+        "Consumo": 127,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571616,
+        "Ubicacion": "1 DE MAYO 780",
+        "Nro-Medidor": "9714464",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 162,
+        "Consumo": 70,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571615,
+        "Ubicacion": "1 DE MAYO 750",
+        "Nro-Medidor": "9341400",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 425,
+        "Consumo": 125,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571614,
+        "Ubicacion": "IRIONDO 10",
+        "Nro-Medidor": "8248366",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 387,
+        "Consumo": 111,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571613,
+        "Ubicacion": "C.PUBLICA 450",
+        "Nro-Medidor": "7257435",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 431,
+        "Consumo": 124,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571612,
+        "Ubicacion": "GARIBALDI 1390",
+        "Nro-Medidor": "8845038",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 401,
+        "Consumo": 115,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571611,
+        "Ubicacion": "ARENALES 1310",
+        "Nro-Medidor": "8977427",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 351,
+        "Consumo": 112,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571610,
+        "Ubicacion": "CAPELLI 490",
+        "Nro-Medidor": "7257412",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 454,
+        "Consumo": 130,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571609,
+        "Ubicacion": "CAPELLI 350",
+        "Nro-Medidor": "7252326",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 401,
+        "Consumo": 116,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571608,
+        "Ubicacion": "CAPELLI 290",
+        "Nro-Medidor": "7257458",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 388,
+        "Consumo": 230,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571602,
+        "Ubicacion": "SANTA ROSA 650",
+        "Nro-Medidor": "6534973",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3424,
+        "Consumo": 1039,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571588,
+        "Ubicacion": "BERUTTI 1250",
+        "Nro-Medidor": "10210181",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 369,
+        "Consumo": 53,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571587,
+        "Ubicacion": "CAPELLI 250",
+        "Nro-Medidor": "6366216",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 4,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571586,
+        "Ubicacion": "ALTEO NORTE 250",
+        "Nro-Medidor": "10194310",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 410,
+        "Consumo": 92,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571585,
+        "Ubicacion": "ALTEO NORTE 350",
+        "Nro-Medidor": "10119034",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 418,
+        "Consumo": 108,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571584,
+        "Ubicacion": "ALTEO NORTE 390",
+        "Nro-Medidor": "10210142",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 669,
+        "Consumo": 176,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571582,
+        "Ubicacion": "BERUTTI 130",
+        "Nro-Medidor": "9444156",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 356,
+        "Consumo": 117,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571581,
+        "Ubicacion": "B.BIANCO 850",
+        "Nro-Medidor": "10441366",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 443,
+        "Consumo": 115,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571580,
+        "Ubicacion": "BALCARCE 1290",
+        "Nro-Medidor": "10195213",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 439,
+        "Consumo": 112,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571579,
+        "Ubicacion": "BALCARCE 1210",
+        "Nro-Medidor": "10120966",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 438,
+        "Consumo": 112,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571578,
+        "Ubicacion": "PEDRONI 450",
+        "Nro-Medidor": "10210244",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 373,
+        "Consumo": 93,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571577,
+        "Ubicacion": "J.S.SOSA 990",
+        "Nro-Medidor": "10925593",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 462,
+        "Consumo": 121,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571574,
+        "Ubicacion": "PEDRONI 510",
+        "Nro-Medidor": "9014923",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 394,
+        "Consumo": 102,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571573,
+        "Ubicacion": "PEDRONI 570",
+        "Nro-Medidor": "944170",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 362,
+        "Consumo": 91,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571572,
+        "Ubicacion": "J.S.SOSA 1190",
+        "Nro-Medidor": "7136167",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 493,
+        "Consumo": 129,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571571,
+        "Ubicacion": "J.S.SOSA 1390",
+        "Nro-Medidor": "6349255",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 493,
+        "Consumo": 127,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571570,
+        "Ubicacion": "IRIONDO 90",
+        "Nro-Medidor": "8277502",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 385,
+        "Consumo": 87,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571569,
+        "Ubicacion": "B.BIANCO 950",
+        "Nro-Medidor": "8438958",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 411,
+        "Consumo": 115,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571568,
+        "Ubicacion": "MITRE 110",
+        "Nro-Medidor": "7731166",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 491,
+        "Consumo": 121,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571524,
+        "Ubicacion": "B. BIANCO 990",
+        "Nro-Medidor": "7257437",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 480,
+        "Consumo": 122,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571523,
+        "Ubicacion": "B. BIANCO 890",
+        "Nro-Medidor": "85147567",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 520,
+        "Consumo": 128,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571506,
+        "Ubicacion": "GARIBALDI 1300",
+        "Nro-Medidor": "491399",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 495,
+        "Consumo": 121,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571498,
+        "Ubicacion": "MEDRANO 970",
+        "Nro-Medidor": "9071383",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 646,
+        "Consumo": 149,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571497,
+        "Ubicacion": "SARMIENTO 550",
+        "Nro-Medidor": "8248389",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 0,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571496,
+        "Ubicacion": "J.S.SOSA",
+        "Nro-Medidor": "8436815",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 389,
+        "Consumo": 113,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571495,
+        "Ubicacion": "JUJUY 850",
+        "Nro-Medidor": "9444130",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 732,
+        "Consumo": 166,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571494,
+        "Ubicacion": "BLAS PARERA 010",
+        "Nro-Medidor": "9402132",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 2042,
+        "Consumo": 511,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571493,
+        "Ubicacion": "VICTORERO 1020",
+        "Nro-Medidor": "DTGA00162207",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 15977,
+        "Consumo": 4767,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571488,
+        "Ubicacion": "J. URQUIZA S/N",
+        "Nro-Medidor": "8438962",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 251,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571487,
+        "Ubicacion": "J. URQUIZA 990",
+        "Nro-Medidor": "8684163",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 484,
+        "Consumo": 94,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571474,
+        "Ubicacion": "J. URQUIZA 910",
+        "Nro-Medidor": "6666050",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 490,
+        "Consumo": 115,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571473,
+        "Ubicacion": "J. URQUIZA 790",
+        "Nro-Medidor": "6901661",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 212,
+        "Consumo": 99,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571466,
+        "Ubicacion": "J. URQUIZA 750",
+        "Nro-Medidor": "6619494",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 508,
+        "Consumo": 116,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571465,
+        "Ubicacion": "J. URQUIZA 350",
+        "Nro-Medidor": "3402081",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 2259,
+        "Consumo": 508,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571459,
+        "Ubicacion": "J. URQUIZA 090",
+        "Nro-Medidor": "6729400",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 389,
+        "Consumo": 86,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571458,
+        "Ubicacion": "J. URQUIZA 10",
+        "Nro-Medidor": "6666082",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 568,
+        "Consumo": 130,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571457,
+        "Ubicacion": "SARMIENTO 490",
+        "Nro-Medidor": "9014906",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 508,
+        "Consumo": 113,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571456,
+        "Ubicacion": "MEDRANO 200",
+        "Nro-Medidor": "6726531",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 447,
+        "Consumo": 104,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571455,
+        "Ubicacion": "MEDRANO 1150",
+        "Nro-Medidor": "6666046",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1473,
+        "Consumo": 105,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571449,
+        "Ubicacion": "DORREGO 950",
+        "Nro-Medidor": "6729396",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 570,
+        "Consumo": 128,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571448,
+        "Ubicacion": "SARMIENTO 410",
+        "Nro-Medidor": "9341451",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571447,
+        "Ubicacion": "SARMIENTO 390",
+        "Nro-Medidor": "8511859",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1336,
+        "Consumo": 327,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571446,
+        "Ubicacion": "CARBALLEIRA 1890",
+        "Nro-Medidor": "9444389",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 965,
+        "Consumo": 218,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571443,
+        "Ubicacion": "RIO NEGRO 985",
+        "Nro-Medidor": "5274174",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 16009,
+        "Consumo": 132,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1571442,
+        "Ubicacion": "ENTRE RIOS 865",
+        "Nro-Medidor": "7257426",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 614,
+        "Consumo": 131,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1559799,
+        "Ubicacion": "CATAMARCA 891",
+        "Nro-Medidor": "5050479",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 220,
+        "Consumo": 4,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1559658,
+        "Ubicacion": "SANTA ROSA 015",
+        "Nro-Medidor": "DTPA00140416",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 93892,
+        "Consumo": 9956,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1559160,
+        "Ubicacion": "MORENO 998",
+        "Nro-Medidor": "048888066",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 79715,
+        "Consumo": 4127,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1559124,
+        "Ubicacion": "GARAY 800",
+        "Nro-Medidor": "04888064",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 51214,
+        "Consumo": 3770,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558892,
+        "Ubicacion": "BVARD. 25 DE MAYO 010",
+        "Nro-Medidor": "DTPA00162330",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 0,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558880,
+        "Ubicacion": "BERUTTI 890",
+        "Nro-Medidor": "04812334",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3972,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558827,
+        "Ubicacion": "GARAY 795",
+        "Nro-Medidor": "24036281",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 182,
+        "Consumo": 18,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558826,
+        "Ubicacion": "R.ESCALADA 050",
+        "Nro-Medidor": "DTPA00140271",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 144231,
+        "Consumo": 8378,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558824,
+        "Ubicacion": "ITALIA 598",
+        "Nro-Medidor": "4147776",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 15021,
+        "Consumo": 288,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558662,
+        "Ubicacion": "RUTA 7 - AEROCLUB",
+        "Nro-Medidor": "4888062",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 42256,
+        "Consumo": 1073,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558635,
+        "Ubicacion": "MORENO 796",
+        "Nro-Medidor": "6047",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 878,
+        "Consumo": 6,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558634,
+        "Ubicacion": "CARBALLEIRA 1100",
+        "Nro-Medidor": "08845339",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 935,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558633,
+        "Ubicacion": "P.PERON 577",
+        "Nro-Medidor": "9444194",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 4,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1558618,
+        "Ubicacion": "AMERICA 095",
+        "Nro-Medidor": "3467052",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 10040,
+        "Consumo": 145,
+        "Fecha Anterior": "22/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1556855,
+        "Ubicacion": "LAS HERAS 595",
+        "Nro-Medidor": "1795604",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 4755,
+        "Consumo": 13,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1556736,
+        "Ubicacion": "GRAL. PAZ 205",
+        "Nro-Medidor": "DTGA00160833",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 25136,
+        "Consumo": 10487,
+        "Fecha Anterior": "10/05/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1556735,
+        "Ubicacion": "BVARD. SAN MARTIN 010",
+        "Nro-Medidor": "35001901",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 40808,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1555402,
+        "Ubicacion": "GRAL. LOPEZ 010",
+        "Nro-Medidor": "DMPA00153377",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 94,
+        "Consumo": 11,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1555342,
+        "Ubicacion": "SANTA FE 226",
+        "Nro-Medidor": "DTPA00113750",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 27656,
+        "Consumo": 2791,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1554311,
+        "Ubicacion": "BVARD. SAN MARTIN 599",
+        "Nro-Medidor": "35165958",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 47412,
+        "Consumo": 187,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1554308,
+        "Ubicacion": "P.PERON 800",
+        "Nro-Medidor": "3340647",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 7167,
+        "Consumo": 70,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553461,
+        "Ubicacion": "SANTA ROSA 624",
+        "Nro-Medidor": "34931652",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 118414,
+        "Consumo": 827,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553426,
+        "Ubicacion": "COBO 1095",
+        "Nro-Medidor": "612004088",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 87644,
+        "Consumo": 177,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553258,
+        "Ubicacion": "COBO 1700",
+        "Nro-Medidor": "606009191",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 90079,
+        "Consumo": 98,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553257,
+        "Ubicacion": "SAN LORENZO 220",
+        "Nro-Medidor": "35187673",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 50825,
+        "Consumo": 872,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553245,
+        "Ubicacion": "ITALIA 107",
+        "Nro-Medidor": "DMPA00158496",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 225,
+        "Consumo": 21,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553244,
+        "Ubicacion": "SAN JUAN 007",
+        "Nro-Medidor": "DMPA00153368",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 149,
+        "Consumo": 13,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553243,
+        "Ubicacion": "MORENO 995",
+        "Nro-Medidor": "3340646",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 516,
+        "Consumo": 5,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553242,
+        "Ubicacion": "SEMPRINI 401",
+        "Nro-Medidor": "DTGA00162232",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 11371,
+        "Consumo": 2596,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553241,
+        "Ubicacion": "ASAMBLEA 1800",
+        "Nro-Medidor": "3634804",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1251,
+        "Consumo": 18,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553240,
+        "Ubicacion": "P.PERON 1330",
+        "Nro-Medidor": "3634820",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 927,
+        "Consumo": 17,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553239,
+        "Ubicacion": "M.ROCA 005",
+        "Nro-Medidor": "DMPA00153443",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 151,
+        "Consumo": 13,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553237,
+        "Ubicacion": "VIEYTES 200",
+        "Nro-Medidor": "4816364",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1134,
+        "Consumo": 9,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553236,
+        "Ubicacion": "SANTA ROSA 595",
+        "Nro-Medidor": "3634806",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1324,
+        "Consumo": 12,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553235,
+        "Ubicacion": "ARENALES 015",
+        "Nro-Medidor": "3634813",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1322,
+        "Consumo": 10,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553234,
+        "Ubicacion": "COLON 015",
+        "Nro-Medidor": "DMPA00153444",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 159,
+        "Consumo": 15,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553233,
+        "Ubicacion": "J.B.JUSTO 104",
+        "Nro-Medidor": "DMPA00153362",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 65,
+        "Consumo": 5,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1553232,
+        "Ubicacion": "BVARD. BELGRANO 105",
+        "Nro-Medidor": "DMPA00153445",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 158,
+        "Consumo": 8,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1552978,
+        "Ubicacion": "ARENALES 602",
+        "Nro-Medidor": "DTGA00162231",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 65619,
+        "Consumo": 7970,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1552699,
+        "Ubicacion": "COBO 1700",
+        "Nro-Medidor": "15046794",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3374,
+        "Consumo": 12,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1551404,
+        "Ubicacion": "COBO 199",
+        "Nro-Medidor": "DMPA00157155",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 124,
+        "Consumo": 12,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1551403,
+        "Ubicacion": "ESPAÑA 1098",
+        "Nro-Medidor": "2057108",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1969,
+        "Consumo": 57,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1546541,
+        "Ubicacion": "R.ISRAEL 600",
+        "Nro-Medidor": "0008930",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 15542,
+        "Consumo": 16,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1546539,
+        "Ubicacion": "SAN GERONIMO 410",
+        "Nro-Medidor": "05461726",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 16316,
+        "Consumo": 889,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1546356,
+        "Ubicacion": "MITRE 500",
+        "Nro-Medidor": "DMGA00060656",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 34113,
+        "Consumo": 2662,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1546355,
+        "Ubicacion": "PUEYRREDON 002",
+        "Nro-Medidor": "DTGA00108664",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 91611,
+        "Consumo": 7073,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1545305,
+        "Ubicacion": "BVARD. BELGRANO 198",
+        "Nro-Medidor": "DTPA00125913",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 13561,
+        "Consumo": 1230,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1544373,
+        "Ubicacion": "R.ESCALADA 090",
+        "Nro-Medidor": "DMPA00142138",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 22539,
+        "Consumo": 2201,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1544333,
+        "Ubicacion": "J.S.SOSA 065",
+        "Nro-Medidor": "DMPA00153373",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 12,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1544197,
+        "Ubicacion": "ALBERDI 1100",
+        "Nro-Medidor": "3267275",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 19054,
+        "Consumo": 143,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1544018,
+        "Ubicacion": "MEDRANO Y 1º DE MAYO",
+        "Nro-Medidor": "DTGA00091509",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 142865,
+        "Consumo": 7771,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1544017,
+        "Ubicacion": "A. NERI 1600",
+        "Nro-Medidor": "3079019",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 13866,
+        "Consumo": 99,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543985,
+        "Ubicacion": "ITALIA 510",
+        "Nro-Medidor": "34931242",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 36015,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543947,
+        "Ubicacion": "LORENZETTI 490",
+        "Nro-Medidor": "3358629",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 18398,
+        "Consumo": 13,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543879,
+        "Ubicacion": "M. RUFINENSES 950",
+        "Nro-Medidor": "9444382",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 467,
+        "Consumo": 97,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543675,
+        "Ubicacion": "C. GARDEL 1550",
+        "Nro-Medidor": "6581043",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 252,
+        "Consumo": 120,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543651,
+        "Ubicacion": "RUTA 7 - KM 468",
+        "Nro-Medidor": "6735494",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1020,
+        "Consumo": 213,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543650,
+        "Ubicacion": "RIO NEGRO 130",
+        "Nro-Medidor": "713658",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 514,
+        "Consumo": 97,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543629,
+        "Ubicacion": "J. URQUIZA 710",
+        "Nro-Medidor": "8845964",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 698,
+        "Consumo": 139,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543568,
+        "Ubicacion": "MITRE 810",
+        "Nro-Medidor": "8438978",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1342,
+        "Consumo": 264,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543372,
+        "Ubicacion": "J. AZURDUY (DIRECC. A VERIFICAR)",
+        "Nro-Medidor": "9402153",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1126,
+        "Consumo": 220,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543274,
+        "Ubicacion": "ASAMBLEA 1890",
+        "Nro-Medidor": "4773671",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 2662,
+        "Consumo": 548,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543273,
+        "Ubicacion": "M. FOFFANO 1890",
+        "Nro-Medidor": "5663729",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 2520,
+        "Consumo": 532,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543261,
+        "Ubicacion": "ZOLEZZI 1190",
+        "Nro-Medidor": "9444162",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3002,
+        "Consumo": 502,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543260,
+        "Ubicacion": "RIO NEGRO 1460",
+        "Nro-Medidor": "10118915",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3,
+        "Consumo": -3128,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543259,
+        "Ubicacion": "FOFFANO 1400",
+        "Nro-Medidor": "7934386",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 630,
+        "Consumo": 105,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543258,
+        "Ubicacion": "FOFFANO 1350",
+        "Nro-Medidor": "5176866",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 724,
+        "Consumo": 107,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543257,
+        "Ubicacion": "MALVINAS ARGENTINAS 1500",
+        "Nro-Medidor": "6366139",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 676,
+        "Consumo": 113,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543256,
+        "Ubicacion": "MALVINAS ARGENTINAS 1450",
+        "Nro-Medidor": "6220077",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 545,
+        "Consumo": 91,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543255,
+        "Ubicacion": "RIO NEGRO 1250",
+        "Nro-Medidor": "10194300",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 555,
+        "Consumo": 96,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543254,
+        "Ubicacion": "MALVINAS ARGENTINAS 1155",
+        "Nro-Medidor": "9341433",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 1,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543253,
+        "Ubicacion": "FOFFANO 1200",
+        "Nro-Medidor": "6726553",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 612,
+        "Consumo": 100,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1543252,
+        "Ubicacion": "FOFFANO 1150",
+        "Nro-Medidor": "9444361",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 429,
+        "Consumo": 116,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542670,
+        "Ubicacion": "J. URQUIZA 1190",
+        "Nro-Medidor": "34877893",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 243255,
+        "Consumo": 3180,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542669,
+        "Ubicacion": "CATAMARCA 1298",
+        "Nro-Medidor": "DTGA00162234",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 22896,
+        "Consumo": 4036,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542668,
+        "Ubicacion": "FORMOSA 450",
+        "Nro-Medidor": "DTGA00108665",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 87873,
+        "Consumo": 9493,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542667,
+        "Ubicacion": "LORENZATTI 870",
+        "Nro-Medidor": "1187975",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 58762,
+        "Consumo": 7481,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542666,
+        "Ubicacion": "A. VIEYRA 1200",
+        "Nro-Medidor": "2772269",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 0,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542665,
+        "Ubicacion": "GARAY 801",
+        "Nro-Medidor": "4191964",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 22881,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542664,
+        "Ubicacion": "ITALIA 450",
+        "Nro-Medidor": "34931235",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 36905,
+        "Consumo": 962,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542663,
+        "Ubicacion": "GRAL. LOPEZ 305",
+        "Nro-Medidor": "DMPA00146164",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 748,
+        "Consumo": 48,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542215,
+        "Ubicacion": "RUTA 33 - EPE",
+        "Nro-Medidor": "1870186",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 229961,
+        "Consumo": 198,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1542174,
+        "Ubicacion": "COBO 550",
+        "Nro-Medidor": "DTPA00121886",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 82090,
+        "Consumo": 2443,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1541655,
+        "Ubicacion": "C.GARDEL 1220",
+        "Nro-Medidor": "9865082",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 44712,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1541650,
+        "Ubicacion": "SANTA FE 170",
+        "Nro-Medidor": "DTPA00112772",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 12858,
+        "Consumo": 571,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1541625,
+        "Ubicacion": "ESPAÑA 302",
+        "Nro-Medidor": "DMPA00151812",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 662,
+        "Consumo": 44,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1541501,
+        "Ubicacion": "ING. PEREZ 1580 (A. Indust.)",
+        "Nro-Medidor": "DMGA00060660",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 67,
+        "Consumo": 4,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1541499,
+        "Ubicacion": "SANTA ROSA 330",
+        "Nro-Medidor": "DTGA00098127",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 139389,
+        "Consumo": 5514,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1122706,
+        "Ubicacion": "ITALIA 127",
+        "Nro-Medidor": "DTPA00121922",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 28038,
+        "Consumo": 1109,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1104101,
+        "Ubicacion": "ITALIA 127",
+        "Nro-Medidor": "DIPA00052039",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 119432,
+        "Consumo": 5359,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1066802,
+        "Ubicacion": "AYACUCHO 1070",
+        "Nro-Medidor": "613002219",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 281549,
+        "Consumo": 11222,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1066606,
+        "Ubicacion": "VIEYTES 090",
+        "Nro-Medidor": "DTGA00108662",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 34318,
+        "Consumo": 22952,
+        "Fecha Anterior": "10/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1066508,
+        "Ubicacion": "BVARD. BELGRANO 600",
+        "Nro-Medidor": "2264145",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 774165,
+        "Consumo": 4437,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1066401,
+        "Ubicacion": "J.B.Justo 1000",
+        "Nro-Medidor": "05542912",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 44614,
+        "Consumo": 2440,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1066205,
+        "Ubicacion": "AYACUCHO 685",
+        "Nro-Medidor": "606009196",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 491204,
+        "Consumo": 4590,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1066107,
+        "Ubicacion": "J.S.OSA 710",
+        "Nro-Medidor": "2296394",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 26183,
+        "Consumo": -3426,
+        "Fecha Anterior": "10/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1066009,
+        "Ubicacion": "MEDRANO 515",
+        "Nro-Medidor": "15046800",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 26183,
+        "Consumo": -914714,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1065901,
+        "Ubicacion": "AYACUCHO 395",
+        "Nro-Medidor": "61202135",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 843749,
+        "Consumo": 13602,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1065803,
+        "Ubicacion": "R. ISRAEL 325",
+        "Nro-Medidor": "02151725",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 61041,
+        "Consumo": 321,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1065705,
+        "Ubicacion": "LORENZETTI 390",
+        "Nro-Medidor": "2230348",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 436244,
+        "Consumo": 5629,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1065607,
+        "Ubicacion": "ARENALES 340",
+        "Nro-Medidor": "1474982",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 27979,
+        "Consumo": 9954,
+        "Fecha Anterior": "22/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1065509,
+        "Ubicacion": "ESPAÑA 1099",
+        "Nro-Medidor": "DMGA00142849",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 2078,
+        "Consumo": 45,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1054502,
+        "Ubicacion": "MEUNIER 85",
+        "Nro-Medidor": "01337740",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 16186,
+        "Consumo": -69061,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 1046807,
+        "Ubicacion": "J.A.PERO 120",
+        "Nro-Medidor": "612003661",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 209556,
+        "Consumo": 10408,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 988202,
+        "Ubicacion": "ASAMBLEA 756",
+        "Nro-Medidor": "6376731",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 88690,
+        "Consumo": 327,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 899004,
+        "Ubicacion": "SAAVEDRA 350",
+        "Nro-Medidor": "2137961",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 932060,
+        "Consumo": 3579,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 834306,
+        "Ubicacion": "ARENALES 021",
+        "Nro-Medidor": "03467051",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 96761,
+        "Consumo": 2385,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 822104,
+        "Ubicacion": "EVA PERON 137",
+        "Nro-Medidor": "DTPA00112777",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 812204,
+        "Ubicacion": "ALAMOS 330",
+        "Nro-Medidor": "9341428",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 8743,
+        "Consumo": 71,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 756300,
+        "Ubicacion": "BVARD. BELGRANO 060",
+        "Nro-Medidor": "DMPA00109395",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 4853,
+        "Consumo": 121,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 744207,
+        "Ubicacion": "RUTA 33 - VIAS",
+        "Nro-Medidor": "1494977",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3228,
+        "Consumo": -90376,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 737108,
+        "Ubicacion": "RIO NEGRO 1050",
+        "Nro-Medidor": "3353284",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 63100,
+        "Consumo": 121,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 726806,
+        "Ubicacion": "9 DE JULIO 1",
+        "Nro-Medidor": "4498120",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 17483,
+        "Consumo": 540,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 726708,
+        "Ubicacion": "BVARD. SAN MARTIN 110",
+        "Nro-Medidor": "DTPA00121935",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 11027,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 726502,
+        "Ubicacion": "RUTA 7 (ALTEO)",
+        "Nro-Medidor": "1324863",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 130802,
+        "Consumo": 888,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 726209,
+        "Ubicacion": "RUTA 33 (RTO)",
+        "Nro-Medidor": "1944219",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 597364,
+        "Consumo": 2577,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 726101,
+        "Ubicacion": "B.BIANCO 450",
+        "Nro-Medidor": "612004758",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 12123,
+        "Consumo": 39,
+        "Fecha Anterior": "22/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 726003,
+        "Ubicacion": "P.PERON 1800",
+        "Nro-Medidor": "8438956",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 40489,
+        "Consumo": 716,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 725905,
+        "Ubicacion": "P.PERON 1300",
+        "Nro-Medidor": "DTGA00162239",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 24075,
+        "Consumo": 3358,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 725807,
+        "Ubicacion": "SEMPRINI 299",
+        "Nro-Medidor": "DTGA00091510",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 299167,
+        "Consumo": 3196,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 725709,
+        "Ubicacion": "AZCUENAGA 850",
+        "Nro-Medidor": "34931646",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 44980,
+        "Consumo": 392,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 725601,
+        "Ubicacion": "F.A.GARIN 010",
+        "Nro-Medidor": "2226400",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 79345,
+        "Consumo": 248,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 725503,
+        "Ubicacion": "P.PERON 360",
+        "Nro-Medidor": "DIPA00069535",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 314212,
+        "Consumo": 12787,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 725406,
+        "Ubicacion": "EVA PERON 040",
+        "Nro-Medidor": "DIPA00069534",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 376181,
+        "Consumo": 13985,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 725004,
+        "Ubicacion": "GARAY 650",
+        "Nro-Medidor": "35187664",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 143816,
+        "Consumo": 912,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 724906,
+        "Ubicacion": "BVARD. SAN MARTIN 040",
+        "Nro-Medidor": "DMPA00111928",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 17034,
+        "Consumo": 762,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 724808,
+        "Ubicacion": "BALCARCE 010",
+        "Nro-Medidor": "DMGA00060658",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 36734,
+        "Consumo": 2576,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 724700,
+        "Ubicacion": "P.PERON 660",
+        "Nro-Medidor": "00852018",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 31890,
+        "Consumo": 2324,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 724504,
+        "Ubicacion": "GALAN 651",
+        "Nro-Medidor": "00328564",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 215576,
+        "Consumo": 1772,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 724407,
+        "Ubicacion": "MEUNIER 30",
+        "Nro-Medidor": "10195248",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 23237,
+        "Consumo": 3,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 724309,
+        "Ubicacion": "COLON 015",
+        "Nro-Medidor": "10120960",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3630,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 723907,
+        "Ubicacion": "ALAMOS 575",
+        "Nro-Medidor": "01647781",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 91370,
+        "Consumo": 191,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 723809,
+        "Ubicacion": "OLMOS 300",
+        "Nro-Medidor": "6901653",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 38441,
+        "Consumo": 118,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 723603,
+        "Ubicacion": "ITALIA 050",
+        "Nro-Medidor": "612004091",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 13301,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 723408,
+        "Ubicacion": "ALEM VIEYRA 1695",
+        "Nro-Medidor": "1337099",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 106502,
+        "Consumo": 3396,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 723202,
+        "Ubicacion": "LORENZETTI 097",
+        "Nro-Medidor": "1758192",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 992492,
+        "Consumo": 2019,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 723104,
+        "Ubicacion": "Z.A.ZOLEZZI 845",
+        "Nro-Medidor": "00781239",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 74094,
+        "Consumo": 625,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 723006,
+        "Ubicacion": "D. FERRARI 1004",
+        "Nro-Medidor": "4353776",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 55868,
+        "Consumo": 113,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 722800,
+        "Ubicacion": "ZOLEZZI 150",
+        "Nro-Medidor": "30811692",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 21926,
+        "Consumo": 41,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 722604,
+        "Ubicacion": "BVARD. BELGRANO 143",
+        "Nro-Medidor": "DTPA00113747",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 9642,
+        "Consumo": 484,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 721507,
+        "Ubicacion": "ITALIA 500",
+        "Nro-Medidor": "5469734",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 12146,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 721400,
+        "Ubicacion": "S.ESTERO 50",
+        "Nro-Medidor": "DTPA00159630",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 13736,
+        "Consumo": 1131,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 721302,
+        "Ubicacion": "J. URQUIZA 600",
+        "Nro-Medidor": "24017230",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 3818,
+        "Consumo": 371,
+        "Fecha Anterior": "01/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 721204,
+        "Ubicacion": "S. ESTERO 055",
+        "Nro-Medidor": "DMPA00153307",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 2507,
+        "Consumo": 168,
+        "Fecha Anterior": "10/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 721106,
+        "Ubicacion": "COBO 1",
+        "Nro-Medidor": "35259561",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 99657,
+        "Consumo": 1,
+        "Fecha Anterior": "10/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 719404,
+        "Ubicacion": "ITALIA 005",
+        "Nro-Medidor": "DMPX00189344",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 4,
+        "Consumo": 0,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 719306,
+        "Ubicacion": "SANTA FE 151",
+        "Nro-Medidor": "03601458",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 6284,
+        "Consumo": 2661,
+        "Fecha Anterior": "10/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 719208,
+        "Ubicacion": "J.A.PERO 780",
+        "Nro-Medidor": "04887519",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 132284,
+        "Consumo": 16316,
+        "Fecha Anterior": "01/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 719100,
+        "Ubicacion": "ITALIA 045",
+        "Nro-Medidor": "DMGA00109874",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 107,
+        "Consumo": 0,
+        "Fecha Anterior": "10/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 719002,
+        "Ubicacion": "ENTRE RIOS 260",
+        "Nro-Medidor": "84646845",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 12702,
+        "Consumo": 4,
+        "Fecha Anterior": "10/06/2026"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 717601,
+        "Ubicacion": "COBO 001",
+        "Nro-Medidor": "DMPX00189348",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 4,
+        "Consumo": 0,
+        "Fecha Anterior": "10/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 11604,
+        "Ubicacion": "COBO 161",
+        "Nro-Medidor": "DTPA00091100",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 38171,
+        "Consumo": 619,
+        "Fecha Anterior": "10/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "Padron": 10507,
+        "Ubicacion": "ITALIA 51",
+        "Nro-Medidor": "DTPA00125228",
+        "Fecha": "10/07/2026",
+        "Liq-Año": 2026,
+        "Liq-Cuota": 7,
+        "Lectura": 34438,
+        "Consumo": 1610,
+        "Fecha Anterior": "10/06/2026",
+        "Dep-Munic": "SI"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "Padron": 721204,
         "Ubicacion": "S. ESTERO 055",
         "Nro-Medidor": "DMPA00153307",
