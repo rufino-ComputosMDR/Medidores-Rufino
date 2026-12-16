@@ -787,3 +787,250 @@ window.toggleFiltroMunicipal = toggleFiltroMunicipal;
 window.actualizarPuntosPorMes = actualizarPuntosPorMes;
 window.abrirMaxiGrafico = abrirMaxiGrafico;
 window.cerrarMaxiGrafico = cerrarMaxiGrafico;
+// ==========================================
+// 7. ALTA DE NUEVAS MEDICIONES (CON ACCESO)
+// ==========================================
+const USUARIO_MEDICIONES = "computos";
+const CLAVE_MEDICIONES = "computos27";
+let sesionMedicionesAutorizada = false;
+
+function mostrarVistaLoginMedicion() {
+    const formLogin = document.getElementById('form-login-medicion');
+    const formMedicion = document.getElementById('form-nueva-medicion');
+    const subtitulo = document.getElementById('subtitulo-nueva-medicion');
+    const errorMsg = document.getElementById('login-error');
+
+    if (formLogin) {
+        formLogin.reset();
+        formLogin.style.display = 'block';
+    }
+    if (formMedicion) {
+        formMedicion.style.display = 'none';
+    }
+    if (errorMsg) {
+        errorMsg.style.display = 'none';
+    }
+    if (subtitulo) {
+        subtitulo.innerText = "Ingresa tu usuario y contraseña para continuar";
+    }
+}
+
+function mostrarVistaFormularioMedicion() {
+    const formLogin = document.getElementById('form-login-medicion');
+    const formMedicion = document.getElementById('form-nueva-medicion');
+    const subtitulo = document.getElementById('subtitulo-nueva-medicion');
+
+    if (formLogin) {
+        formLogin.style.display = 'none';
+    }
+    if (formMedicion) {
+        formMedicion.reset();
+        formMedicion.style.display = 'block';
+    }
+    const anioInput = document.getElementById('nm-anio');
+    if (anioInput) {
+        anioInput.value = new Date().getFullYear();
+    }
+    if (subtitulo) {
+        subtitulo.innerText = "Completa los datos o selecciona un Padrón para autocompletar";
+    }
+    poblarListaPadrones();
+}
+
+function validarLoginMedicion(event) {
+    event.preventDefault();
+    const usuario = String(document.getElementById('login-usuario').value || '').trim();
+    const password = String(document.getElementById('login-password').value || '');
+    const errorMsg = document.getElementById('login-error');
+
+    if (usuario === USUARIO_MEDICIONES && password === CLAVE_MEDICIONES) {
+        sesionMedicionesAutorizada = true;
+        if (errorMsg) errorMsg.style.display = 'none';
+        mostrarVistaFormularioMedicion();
+    } else {
+        sesionMedicionesAutorizada = false;
+        if (errorMsg) errorMsg.style.display = 'block';
+    }
+}
+
+function poblarListaPadrones() {
+    const datalist = document.getElementById('lista-padrones');
+    if (!datalist) return;
+    const padrones = new Set();
+
+    datosMedidores.forEach(f => {
+        if (f.properties && f.properties.Cuenta) {
+            padrones.add(String(f.properties.Cuenta).trim());
+        }
+    });
+    todasLasLecturas.forEach(r => {
+        if (r.Padron) {
+            padrones.add(String(r.Padron).trim());
+        }
+    });
+
+    datalist.innerHTML = '';
+    Array.from(padrones).sort().forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        datalist.appendChild(opt);
+    });
+}
+
+function abrirModalNuevaMedicion() {
+    document.getElementById('modal-nueva-medicion').style.display = 'flex';
+    if (sesionMedicionesAutorizada) {
+        mostrarVistaFormularioMedicion();
+    } else {
+        mostrarVistaLoginMedicion();
+    }
+}
+
+function cerrarModalNuevaMedicion() {
+    document.getElementById('modal-nueva-medicion').style.display = 'none';
+}
+
+function obtenerUltimaLecturaPadron(padronStr) {
+    return todasLasLecturas.find(r => String(r.Padron).trim() === padronStr) || null;
+}
+
+function autocompletarPorPadron() {
+    const padronStr = String(document.getElementById('nm-padron').value || '').trim();
+    if (!padronStr) return;
+
+    const ultima = obtenerUltimaLecturaPadron(padronStr);
+    const medidorObj = datosMedidores.find(f => f.properties && String(f.properties.Cuenta).trim() === padronStr);
+
+    if (ultima) {
+        document.getElementById('nm-ubicacion').value = ultima.Ubicacion || '';
+        document.getElementById('nm-medidor').value = ultima["Nro-Medidor"] || '';
+        document.getElementById('nm-fecha-ant').value = ultima.Fecha || '';
+        const cuotaSig = parseInt(ultima["Liq-Cuota"], 10);
+        if (!isNaN(cuotaSig)) {
+            document.getElementById('nm-cuota').value = cuotaSig < 12 ? cuotaSig + 1 : 1;
+        }
+    } else if (medidorObj) {
+        const p = medidorObj.properties;
+        document.getElementById('nm-ubicacion').value = p.Domicilio || '';
+        document.getElementById('nm-medidor').value = p.Medidor || '';
+    }
+}
+
+function calcularConsumoSugerido() {
+    const padronStr = String(document.getElementById('nm-padron').value || '').trim();
+    const lecturaActual = parseFloat(document.getElementById('nm-lectura').value);
+    const ultima = obtenerUltimaLecturaPadron(padronStr);
+
+    if (ultima && !isNaN(lecturaActual) && ultima.Lectura !== undefined) {
+        const lecturaAnterior = parseFloat(ultima.Lectura);
+        if (!isNaN(lecturaAnterior)) {
+            document.getElementById('nm-consumo').value = lecturaActual - lecturaAnterior;
+        }
+    }
+}
+
+function refrescarSelectorPeriodos(cuotaActiva, anioActiva) {
+    const periodosUnicos = [];
+    const mapeoClaves = {};
+
+    todasLasLecturas.forEach(r => {
+        const keyAnio = buscarClaveAnio(r);
+        const claveUnica = `${r["Liq-Cuota"]}-${r[keyAnio]}`;
+        if (!mapeoClaves[claveUnica]) {
+            mapeoClaves[claveUnica] = true;
+            periodosUnicos.push({
+                cuota: r["Liq-Cuota"],
+                anio: r[keyAnio],
+                texto: formatearPeriodoISO(r["Liq-Cuota"], r[keyAnio])
+            });
+        }
+    });
+
+    periodosUnicos.sort((a, b) => a.anio - b.anio || a.cuota - b.cuota);
+
+    const select = document.getElementById('select-periodo');
+    if (!select) return;
+    select.innerHTML = '';
+    periodosUnicos.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = `${p.cuota}|${p.anio}`;
+        opt.innerText = p.texto;
+        select.appendChild(opt);
+    });
+
+    if (cuotaActiva && anioActiva) {
+        select.value = `${cuotaActiva}|${anioActiva}`;
+    } else if (periodosUnicos.length > 0) {
+        const ultimo = periodosUnicos[periodosUnicos.length - 1];
+        select.value = `${ultimo.cuota}|${ultimo.anio}`;
+    }
+}
+
+function descargarLecturasGeoJSON() {
+    const geojson = {
+        type: "FeatureCollection",
+        name: "lecturas",
+        features: todasLasLecturas.map(prop => ({
+            type: "Feature",
+            properties: prop,
+            geometry: null
+        }))
+    };
+
+    const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: "application/geo+json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "lecturas.geojson";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function guardarNuevaMedicion(event) {
+    event.preventDefault();
+    if (!sesionMedicionesAutorizada) {
+        mostrarVistaLoginMedicion();
+        return;
+    }
+
+    const padronRaw = document.getElementById('nm-padron').value.trim();
+    const padronNum = /^\d+$/.test(padronRaw) ? Number(padronRaw) : padronRaw;
+    const anio = Number(document.getElementById('nm-anio').value);
+    const cuota = Number(document.getElementById('nm-cuota').value);
+    const lectura = Number(document.getElementById('nm-lectura').value);
+    const consumo = Number(document.getElementById('nm-consumo').value);
+
+    const medidorObj = datosMedidores.find(f => f.properties && String(f.properties.Cuenta).trim() === padronRaw);
+    const esMuni = medidorObj && String(medidorObj.properties["Dep-Munic"] || "").toUpperCase() === "SI";
+
+    const nuevaProp = {
+        Padron: padronNum,
+        Ubicacion: document.getElementById('nm-ubicacion').value.trim(),
+        "Nro-Medidor": document.getElementById('nm-medidor').value.trim(),
+        Fecha: document.getElementById('nm-fecha').value.trim(),
+        "Liq-Año": anio,
+        "Liq-Cuota": cuota,
+        Lectura: lectura,
+        Consumo: consumo,
+        "Fecha Anterior": document.getElementById('nm-fecha-ant').value.trim()
+    };
+
+    if (esMuni) {
+        nuevaProp["Dep-Munic"] = "SI";
+    }
+
+    todasLasLecturas.unshift(nuevaProp);
+    refrescarSelectorPeriodos(cuota, anio);
+    actualizarPuntosPorMes();
+    descargarLecturasGeoJSON();
+    cerrarModalNuevaMedicion();
+}
+
+window.abrirModalNuevaMedicion = abrirModalNuevaMedicion;
+window.cerrarModalNuevaMedicion = cerrarModalNuevaMedicion;
+window.validarLoginMedicion = validarLoginMedicion;
+window.autocompletarPorPadron = autocompletarPorPadron;
+window.calcularConsumoSugerido = calcularConsumoSugerido;
+window.guardarNuevaMedicion = guardarNuevaMedicion;
