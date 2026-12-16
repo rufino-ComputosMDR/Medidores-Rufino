@@ -245,16 +245,16 @@
     </div>
 
     <div id="modal-nueva-medicion" class="modal" style="display: none;">
-        <div class="modal-contenido" style="max-width: 540px; height: auto; max-height: 90vh;">
+        <div class="modal-contenido" style="max-width: 1020px; height: 85vh;">
             <div class="modal-encabezado">
                 <div>
-                    <h3 style="font-weight: bold;">➕ Ingresar Nueva Medición</h3>
+                    <h3 style="font-weight: bold;">➕ Carga de Mediciones por Período</h3>
                     <p id="subtitulo-nueva-medicion" style="margin: 2px 0 0 0; color: #555; font-size: 11px;">Ingresa tu usuario y contraseña para continuar</p>
                 </div>
                 <button class="btn-cerrar" onclick="cerrarModalNuevaMedicion()">×</button>
             </div>
 
-            <form id="form-login-medicion" onsubmit="validarLoginMedicion(event)" class="scroll-area">
+            <form id="form-login-medicion" onsubmit="validarLoginMedicion(event)" class="scroll-area" style="max-width: 440px; width: 100%; margin: auto; height: auto;">
                 <div class="form-medicion-grid" style="grid-template-columns: 1fr;">
                     <div class="form-campo">
                         <label for="login-usuario"><strong>Usuario *</strong></label>
@@ -274,52 +274,94 @@
                 </div>
             </form>
 
-            <form id="form-nueva-medicion" onsubmit="guardarNuevaMedicion(event)" class="scroll-area" style="display: none;">
-                <div class="form-medicion-grid">
-                    <div class="form-campo">
-                        <label for="nm-padron"><strong>Padrón / Cuenta *</strong></label>
-                        <input type="text" id="nm-padron" list="lista-padrones" required onchange="autocompletarPorPadron()">
-                        <datalist id="lista-padrones"></datalist>
+            <div id="contenedor-carga-masiva" style="display: none; flex: 1; flex-direction: column; min-height: 0; gap: 10px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; background: #ffffff; border: 1px solid #ccd1d1; border-radius: 6px; padding: 10px;">
+                    <div class="form-campo" style="min-width: 130px;">
+                        <label for="cm-fecha-actual"><strong>Fecha Lectura Actual *</strong></label>
+                        <input type="text" id="cm-fecha-actual" placeholder="10/07/2026">
                     </div>
-                    <div class="form-campo">
-                        <label for="nm-medidor"><strong>Nro-Medidor *</strong></label>
-                        <input type="text" id="nm-medidor" required>
+                    <div class="form-campo" style="width: 95px;">
+                        <label for="cm-anio"><strong>Período Año *</strong></label>
+                        <input type="number" id="cm-anio" value="2026">
                     </div>
-                    <div class="form-campo" style="grid-column: span 2;">
-                        <label for="nm-ubicacion"><strong>Ubicación *</strong></label>
-                        <input type="text" id="nm-ubicacion" required>
+                    <div class="form-campo" style="width: 80px;">
+                        <label for="cm-cuota"><strong>Cuota *</strong></label>
+                        <input type="number" id="cm-cuota" min="1" max="12" value="7">
                     </div>
-                    <div class="form-campo">
-                        <label for="nm-fecha"><strong>Fecha (DD/MM/AAAA) *</strong></label>
-                        <input type="text" id="nm-fecha" placeholder="01/07/2026" required>
-                    </div>
-                    <div class="form-campo">
-                        <label for="nm-fecha-ant"><strong>Fecha Anterior</strong></label>
-                        <input type="text" id="nm-fecha-ant" placeholder="01/06/2026">
-                    </div>
-                    <div class="form-campo">
-                        <label for="nm-anio"><strong>Liq-Año *</strong></label>
-                        <input type="number" id="nm-anio" value="2026" required>
-                    </div>
-                    <div class="form-campo">
-                        <label for="nm-cuota"><strong>Liq-Cuota *</strong></label>
-                        <input type="number" id="nm-cuota" min="1" max="12" required>
-                    </div>
-                    <div class="form-campo">
-                        <label for="nm-lectura"><strong>Lectura (kWh) *</strong></label>
-                        <input type="number" id="nm-lectura" step="any" required oninput="calcularConsumoSugerido()">
-                    </div>
-                    <div class="form-campo">
-                        <label for="nm-consumo"><strong>Consumo (kWh) *</strong></label>
-                        <input type="number" id="nm-consumo" step="any" required>
+                    <button type="button" onclick="cargarTodosMedidoresPeriodo()" class="btn-accion" style="flex: 0 0 auto; padding: 8px 14px; font-size: 12px; background: #2980b9;">
+                        📥 Cargar Medidores
+                    </button>
+                    <div class="form-campo" style="flex: 1; min-width: 180px; margin-left: auto;">
+                        <label for="cm-filtro-texto"><strong>Buscar Padrón / Ubicación / Medidor</strong></label>
+                        <input type="text" id="cm-filtro-texto" placeholder="Ej: 719208 o PERO..." oninput="renderizarTablaCargaMedidores()">
                     </div>
                 </div>
 
-                <div class="contenedor-botones-descarga" style="padding: 0 12px 12px 12px; margin-top: 4px;">
-                    <button type="submit" class="btn-accion" style="background: #27ae60;">💾 Guardar y Descargar .geojson</button>
-                    <button type="button" class="btn-accion" style="background: #7f8c8d;" onclick="cerrarModalNuevaMedicion()">Cancelar</button>
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #2c3e50;">
+                    <span id="cm-resumen-estado">Indica el Año y Cuota del período a cargar y presiona <strong>Cargar Medidores</strong>.</span>
+                    <span id="cm-seleccion-actual" style="font-weight: bold; color: #d35400;">Ningún medidor seleccionado</span>
                 </div>
-            </form>
+
+                <div class="scroll-area" style="flex: 1;">
+                    <table class="tabla-preview" id="tabla-carga-medidores">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;">Padrón</th>
+                                <th style="text-align:left;">Ubicación</th>
+                                <th style="text-align:left;">Nro. Medidor</th>
+                                <th style="text-align:center;">Fecha Anterior</th>
+                                <th style="text-align:right;">Lectura Anterior</th>
+                                <th style="text-align:center;">Fecha Actual</th>
+                                <th style="text-align:right;">Lectura Actual</th>
+                                <th style="text-align:right;">Consumo</th>
+                                <th style="text-align:center;">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-carga-medidores">
+                            <tr>
+                                <td colspan="9" style="text-align:center; padding: 20px; color: #7f8c8d;">
+                                    Selecciona el período y haz clic en "Cargar Medidores" para listar todos los medidores.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="panel-ingreso-seleccionado" style="display: none; background: #ffffff; border: 2px solid #d35400; border-radius: 6px; padding: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong id="sel-titulo-medidor" style="color: #2c3e50; font-size: 13px;">Medidor seleccionado</strong>
+                        <span id="sel-info-anterior" style="font-size: 11px; color: #555;"></span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; align-items: end;">
+                        <div class="form-campo">
+                            <label for="sel-fecha-actual"><strong>Fecha Actual</strong></label>
+                            <input type="text" id="sel-fecha-actual" placeholder="10/07/2026">
+                        </div>
+                        <div class="form-campo">
+                            <label for="sel-lectura-actual"><strong>Lectura Actual (kWh) *</strong></label>
+                            <input type="number" id="sel-lectura-actual" step="any" oninput="recalcularConsumoSeleccionado()">
+                        </div>
+                        <div class="form-campo">
+                            <label for="sel-consumo"><strong>Consumo (kWh) *</strong></label>
+                            <input type="number" id="sel-consumo" step="any">
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" onclick="aplicarMedicionSeleccionada()" class="btn-accion" style="padding: 8px 10px; font-size: 12px; background: #27ae60;">
+                                ✅ Guardar Fila
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contenedor-botones-descarga" style="margin-top: 0;">
+                    <button type="button" onclick="guardarYDescargarLoteMediciones()" class="btn-accion" style="background: #d35400;">
+                        💾 Guardar Cambios y Descargar lecturas.geojson
+                    </button>
+                    <button type="button" class="btn-accion" style="background: #7f8c8d;" onclick="cerrarModalNuevaMedicion()">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
     <script src="script.js"></script>

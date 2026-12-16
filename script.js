@@ -788,15 +788,17 @@ window.actualizarPuntosPorMes = actualizarPuntosPorMes;
 window.abrirMaxiGrafico = abrirMaxiGrafico;
 window.cerrarMaxiGrafico = cerrarMaxiGrafico;
 // ==========================================
-// 7. ALTA DE NUEVAS MEDICIONES (CON ACCESO)
+// 7. CARGA POR PERÍODO Y SELECCIÓN DE MEDIDORES
 // ==========================================
 const USUARIO_MEDICIONES = "computos";
 const CLAVE_MEDICIONES = "computos27";
 let sesionMedicionesAutorizada = false;
+let filasCargaPeriodo = [];
+let indiceMedidorSeleccionado = -1;
 
 function mostrarVistaLoginMedicion() {
     const formLogin = document.getElementById('form-login-medicion');
-    const formMedicion = document.getElementById('form-nueva-medicion');
+    const contMasiva = document.getElementById('contenedor-carga-masiva');
     const subtitulo = document.getElementById('subtitulo-nueva-medicion');
     const errorMsg = document.getElementById('login-error');
 
@@ -804,8 +806,8 @@ function mostrarVistaLoginMedicion() {
         formLogin.reset();
         formLogin.style.display = 'block';
     }
-    if (formMedicion) {
-        formMedicion.style.display = 'none';
+    if (contMasiva) {
+        contMasiva.style.display = 'none';
     }
     if (errorMsg) {
         errorMsg.style.display = 'none';
@@ -815,26 +817,29 @@ function mostrarVistaLoginMedicion() {
     }
 }
 
-function mostrarVistaFormularioMedicion() {
+function mostrarVistaCargaMasiva() {
     const formLogin = document.getElementById('form-login-medicion');
-    const formMedicion = document.getElementById('form-nueva-medicion');
+    const contMasiva = document.getElementById('contenedor-carga-masiva');
     const subtitulo = document.getElementById('subtitulo-nueva-medicion');
 
-    if (formLogin) {
-        formLogin.style.display = 'none';
+    if (formLogin) formLogin.style.display = 'none';
+    if (contMasiva) contMasiva.style.display = 'flex';
+    if (subtitulo) {
+        subtitulo.innerText = "1) Indica Año y Cuota y carga medidores. 2) Haz clic en un medidor para ingresar su medición.";
     }
-    if (formMedicion) {
-        formMedicion.reset();
-        formMedicion.style.display = 'block';
-    }
-    const anioInput = document.getElementById('nm-anio');
-    if (anioInput) {
+
+    const anioInput = document.getElementById('cm-anio');
+    if (anioInput && !anioInput.value) {
         anioInput.value = new Date().getFullYear();
     }
-    if (subtitulo) {
-        subtitulo.innerText = "Completa los datos o selecciona un Padrón para autocompletar";
+    const fechaInput = document.getElementById('cm-fecha-actual');
+    if (fechaInput && !fechaInput.value) {
+        const hoy = new Date();
+        const dd = String(hoy.getDate()).padStart(2, '0');
+        const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+        const yyyy = hoy.getFullYear();
+        fechaInput.value = `${dd}/${mm}/${yyyy}`;
     }
-    poblarListaPadrones();
 }
 
 function validarLoginMedicion(event) {
@@ -846,41 +851,17 @@ function validarLoginMedicion(event) {
     if (usuario === USUARIO_MEDICIONES && password === CLAVE_MEDICIONES) {
         sesionMedicionesAutorizada = true;
         if (errorMsg) errorMsg.style.display = 'none';
-        mostrarVistaFormularioMedicion();
+        mostrarVistaCargaMasiva();
     } else {
         sesionMedicionesAutorizada = false;
         if (errorMsg) errorMsg.style.display = 'block';
     }
 }
 
-function poblarListaPadrones() {
-    const datalist = document.getElementById('lista-padrones');
-    if (!datalist) return;
-    const padrones = new Set();
-
-    datosMedidores.forEach(f => {
-        if (f.properties && f.properties.Cuenta) {
-            padrones.add(String(f.properties.Cuenta).trim());
-        }
-    });
-    todasLasLecturas.forEach(r => {
-        if (r.Padron) {
-            padrones.add(String(r.Padron).trim());
-        }
-    });
-
-    datalist.innerHTML = '';
-    Array.from(padrones).sort().forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p;
-        datalist.appendChild(opt);
-    });
-}
-
 function abrirModalNuevaMedicion() {
     document.getElementById('modal-nueva-medicion').style.display = 'flex';
     if (sesionMedicionesAutorizada) {
-        mostrarVistaFormularioMedicion();
+        mostrarVistaCargaMasiva();
     } else {
         mostrarVistaLoginMedicion();
     }
@@ -890,43 +871,277 @@ function cerrarModalNuevaMedicion() {
     document.getElementById('modal-nueva-medicion').style.display = 'none';
 }
 
-function obtenerUltimaLecturaPadron(padronStr) {
-    return todasLasLecturas.find(r => String(r.Padron).trim() === padronStr) || null;
+function parsearFechaDMY(fechaStr) {
+    if (!fechaStr) return 0;
+    const partes = String(fechaStr).trim().split('/');
+    if (partes.length === 3) {
+        const d = parseInt(partes[0], 10) || 1;
+        const m = parseInt(partes[1], 10) || 1;
+        const y = parseInt(partes[2], 10) || 0;
+        return y * 10000 + m * 100 + d;
+    }
+    return 0;
 }
 
-function autocompletarPorPadron() {
-    const padronStr = String(document.getElementById('nm-padron').value || '').trim();
-    if (!padronStr) return;
+function cargarTodosMedidoresPeriodo() {
+    const anio = parseInt(document.getElementById('cm-anio').value, 10);
+    const cuota = parseInt(document.getElementById('cm-cuota').value, 10);
+    const fechaDefecto = String(document.getElementById('cm-fecha-actual').value || '').trim();
 
-    const ultima = obtenerUltimaLecturaPadron(padronStr);
-    const medidorObj = datosMedidores.find(f => f.properties && String(f.properties.Cuenta).trim() === padronStr);
+    if (!anio || !cuota || cuota < 1 || cuota > 12) {
+        alert("Ingresa un Año válido y una Cuota entre 1 y 12.");
+        return;
+    }
 
-    if (ultima) {
-        document.getElementById('nm-ubicacion').value = ultima.Ubicacion || '';
-        document.getElementById('nm-medidor').value = ultima["Nro-Medidor"] || '';
-        document.getElementById('nm-fecha-ant').value = ultima.Fecha || '';
-        const cuotaSig = parseInt(ultima["Liq-Cuota"], 10);
-        if (!isNaN(cuotaSig)) {
-            document.getElementById('nm-cuota').value = cuotaSig < 12 ? cuotaSig + 1 : 1;
+    const padronesMap = new Map();
+
+    datosMedidores.forEach(f => {
+        const p = f.properties || {};
+        const cuentaStr = String(p.Cuenta || p.Padron || '').trim();
+        if (!cuentaStr) return;
+        padronesMap.set(cuentaStr, {
+            padronRaw: /^\d+$/.test(cuentaStr) ? Number(cuentaStr) : cuentaStr,
+            padronStr: cuentaStr,
+            ubicacion: p.Domicilio || p.Ubicacion || 'Sin Dirección',
+            nroMedidor: p.Medidor || p["Nro-Medidor"] || 'S/M',
+            esMuni: String(p["Dep-Munic"] || "").toUpperCase() === "SI"
+        });
+    });
+
+    todasLasLecturas.forEach(r => {
+        const pStr = String(r.Padron || '').trim();
+        if (!pStr) return;
+        if (!padronesMap.has(pStr)) {
+            padronesMap.set(pStr, {
+                padronRaw: /^\d+$/.test(pStr) ? Number(pStr) : pStr,
+                padronStr: pStr,
+                ubicacion: r.Ubicacion || 'Sin Dirección',
+                nroMedidor: r["Nro-Medidor"] || 'S/M',
+                esMuni: String(r["Dep-Munic"] || "").toUpperCase() === "SI"
+            });
+        } else {
+            const actual = padronesMap.get(pStr);
+            if (!actual.ubicacion && r.Ubicacion) actual.ubicacion = r.Ubicacion;
+            if ((!actual.nroMedidor || actual.nroMedidor === 'S/M') && r["Nro-Medidor"]) actual.nroMedidor = r["Nro-Medidor"];
+            if (String(r["Dep-Munic"] || "").toUpperCase() === "SI") actual.esMuni = true;
         }
-    } else if (medidorObj) {
-        const p = medidorObj.properties;
-        document.getElementById('nm-ubicacion').value = p.Domicilio || '';
-        document.getElementById('nm-medidor').value = p.Medidor || '';
+    });
+
+    filasCargaPeriodo = [];
+    indiceMedidorSeleccionado = -1;
+    document.getElementById('panel-ingreso-seleccionado').style.display = 'none';
+    document.getElementById('cm-seleccion-actual').innerText = 'Ningún medidor seleccionado';
+
+    padronesMap.forEach((baseInfo, pStr) => {
+        const regsPadron = todasLasLecturas.filter(r => String(r.Padron).trim() === pStr);
+        const lecturaPeriodoExistente = regsPadron.find(r =>
+            Number(r["Liq-Cuota"]) === cuota && Number(r[buscarClaveAnio(r)]) === anio
+        );
+
+        const anteriores = regsPadron
+            .filter(r => !(Number(r["Liq-Cuota"]) === cuota && Number(r[buscarClaveAnio(r)]) === anio))
+            .sort((a, b) => {
+                const fDiff = parsearFechaDMY(b.Fecha) - parsearFechaDMY(a.Fecha);
+                if (fDiff !== 0) return fDiff;
+                return (Number(b[buscarClaveAnio(b)]) - Number(a[buscarClaveAnio(a)])) || (Number(b["Liq-Cuota"]) - Number(a["Liq-Cuota"]));
+            });
+
+        const ultAnt = anteriores[0] || null;
+        const fechaAnterior = lecturaPeriodoExistente
+            ? (lecturaPeriodoExistente["Fecha Anterior"] || (ultAnt ? ultAnt.Fecha : '-'))
+            : (ultAnt ? ultAnt.Fecha : '-');
+        const lecturaAnteriorNum = ultAnt && ultAnt.Lectura !== undefined && ultAnt.Lectura !== null && ultAnt.Lectura !== ''
+            ? parseFloat(ultAnt.Lectura)
+            : null;
+
+        const lecturaActualVal = lecturaPeriodoExistente && lecturaPeriodoExistente.Lectura !== undefined && lecturaPeriodoExistente.Lectura !== null
+            ? lecturaPeriodoExistente.Lectura
+            : '';
+        const consumoVal = lecturaPeriodoExistente && lecturaPeriodoExistente.Consumo !== undefined && lecturaPeriodoExistente.Consumo !== null
+            ? lecturaPeriodoExistente.Consumo
+            : '';
+
+        filasCargaPeriodo.push({
+            padronRaw: baseInfo.padronRaw,
+            padronStr: baseInfo.padronStr,
+            ubicacion: (lecturaPeriodoExistente && lecturaPeriodoExistente.Ubicacion) || baseInfo.ubicacion,
+            nroMedidor: (lecturaPeriodoExistente && lecturaPeriodoExistente["Nro-Medidor"]) || baseInfo.nroMedidor,
+            esMuni: baseInfo.esMuni,
+            anio: anio,
+            cuota: cuota,
+            fechaAnterior: fechaAnterior || '-',
+            lecturaAnteriorNum: lecturaAnteriorNum,
+            fechaActual: (lecturaPeriodoExistente && lecturaPeriodoExistente.Fecha) || fechaDefecto,
+            lecturaActual: lecturaActualVal,
+            consumo: consumoVal,
+            yaExistiaEnPeriodo: Boolean(lecturaPeriodoExistente),
+            modificada: false
+        });
+    });
+
+    filasCargaPeriodo.sort((a, b) => a.padronStr.localeCompare(b.padronStr, undefined, { numeric: true }));
+    renderizarTablaCargaMedidores();
+}
+
+function renderizarTablaCargaMedidores() {
+    const tbody = document.getElementById('tbody-carga-medidores');
+    const filtro = String(document.getElementById('cm-filtro-texto').value || '').trim().toLowerCase();
+    if (!tbody) return;
+
+    const anio = document.getElementById('cm-anio').value;
+    const cuota = String(document.getElementById('cm-cuota').value).padStart(2, '0');
+
+    let cargadasCount = 0;
+    filasCargaPeriodo.forEach(f => {
+        if (f.lecturaActual !== '' && f.lecturaActual !== null && f.lecturaActual !== undefined) {
+            cargadasCount++;
+        }
+    });
+
+    document.getElementById('cm-resumen-estado').innerHTML =
+        `Período <strong>${anio}-${cuota}</strong>: <strong>${filasCargaPeriodo.length}</strong> medidores listados (<strong>${cargadasCount}</strong> con lectura). Haz clic en una fila para ingresar medición.`;
+
+    const indicesVisibles = [];
+    filasCargaPeriodo.forEach((f, idx) => {
+        if (!filtro) {
+            indicesVisibles.push(idx);
+            return;
+        }
+        const coincide =
+            f.padronStr.toLowerCase().includes(filtro) ||
+            String(f.ubicacion || '').toLowerCase().includes(filtro) ||
+            String(f.nroMedidor || '').toLowerCase().includes(filtro);
+        if (coincide) indicesVisibles.push(idx);
+    });
+
+    if (indicesVisibles.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 16px; color: #7f8c8d;">No hay medidores que coincidan con el filtro.</td></tr>`;
+        return;
+    }
+
+    let html = '';
+    indicesVisibles.forEach(idx => {
+        const f = filasCargaPeriodo[idx];
+        const seleccionada = idx === indiceMedidorSeleccionado;
+        const bgStyle = seleccionada
+            ? 'background-color: #fdebd0; outline: 2px solid #d35400;'
+            : (f.modificada ? 'background-color: #eafaf1;' : '');
+
+        const lectAntTexto = f.lecturaAnteriorNum !== null && !isNaN(f.lecturaAnteriorNum)
+            ? Number(f.lecturaAnteriorNum).toLocaleString()
+            : '-';
+        const lectActTexto = (f.lecturaActual !== '' && f.lecturaActual !== null && f.lecturaActual !== undefined)
+            ? Number(f.lecturaActual).toLocaleString()
+            : '<span style="color:#999;">—</span>';
+        const consTexto = (f.consumo !== '' && f.consumo !== null && f.consumo !== undefined)
+            ? `<strong>${Number(f.consumo).toLocaleString()}</strong>`
+            : '<span style="color:#999;">—</span>';
+
+        let estadoBadge = '<span style="color:#7f8c8d;">Pendiente</span>';
+        if (f.modificada) {
+            estadoBadge = '<span style="color:#1e8449; font-weight:bold;">Editado</span>';
+        } else if (f.yaExistiaEnPeriodo) {
+            estadoBadge = '<span style="color:#2980b9; font-weight:bold;">Cargado</span>';
+        }
+
+        html += `<tr onclick="seleccionarMedidorParaCarga(${idx})" style="cursor: pointer; ${bgStyle}">
+            <td style="text-align:left;"><strong>${f.padronStr}</strong></td>
+            <td style="text-align:left;">${f.ubicacion}</td>
+            <td style="text-align:left;">${f.nroMedidor}</td>
+            <td style="text-align:center;">${f.fechaAnterior}</td>
+            <td style="text-align:right;">${lectAntTexto}</td>
+            <td style="text-align:center;">${f.fechaActual || '-'}</td>
+            <td style="text-align:right;">${lectActTexto}</td>
+            <td style="text-align:right;">${consTexto}</td>
+            <td style="text-align:center;">${estadoBadge}</td>
+        </tr>`;
+    });
+
+    tbody.innerHTML = html;
+}
+
+function seleccionarMedidorParaCarga(idx) {
+    const f = filasCargaPeriodo[idx];
+    if (!f) return;
+
+    indiceMedidorSeleccionado = idx;
+    const panel = document.getElementById('panel-ingreso-seleccionado');
+    panel.style.display = 'block';
+
+    document.getElementById('cm-seleccion-actual').innerText = `Seleccionado: Padrón ${f.padronStr} (${f.ubicacion})`;
+    document.getElementById('sel-titulo-medidor').innerText = `Padrón ${f.padronStr} — ${f.ubicacion} (Medidor: ${f.nroMedidor})`;
+
+    const lectAntStr = f.lecturaAnteriorNum !== null && !isNaN(f.lecturaAnteriorNum)
+        ? `Fecha Ant.: ${f.fechaAnterior} | Lectura Ant.: ${Number(f.lecturaAnteriorNum).toLocaleString()} kWh`
+        : `Fecha Ant.: ${f.fechaAnterior} | Sin lectura anterior`;
+    document.getElementById('sel-info-anterior').innerText = lectAntStr;
+
+    const fechaDefecto = String(document.getElementById('cm-fecha-actual').value || '').trim();
+    document.getElementById('sel-fecha-actual').value = f.fechaActual || fechaDefecto;
+    document.getElementById('sel-lectura-actual').value = (f.lecturaActual !== '' && f.lecturaActual !== null) ? f.lecturaActual : '';
+    document.getElementById('sel-consumo').value = (f.consumo !== '' && f.consumo !== null) ? f.consumo : '';
+
+    renderizarTablaCargaMedidores();
+    const inputLect = document.getElementById('sel-lectura-actual');
+    if (inputLect) {
+        inputLect.focus();
+        inputLect.select();
     }
 }
 
-function calcularConsumoSugerido() {
-    const padronStr = String(document.getElementById('nm-padron').value || '').trim();
-    const lecturaActual = parseFloat(document.getElementById('nm-lectura').value);
-    const ultima = obtenerUltimaLecturaPadron(padronStr);
-
-    if (ultima && !isNaN(lecturaActual) && ultima.Lectura !== undefined) {
-        const lecturaAnterior = parseFloat(ultima.Lectura);
-        if (!isNaN(lecturaAnterior)) {
-            document.getElementById('nm-consumo').value = lecturaActual - lecturaAnterior;
-        }
+function recalcularConsumoSeleccionado() {
+    if (indiceMedidorSeleccionado < 0 || indiceMedidorSeleccionado >= filasCargaPeriodo.length) return;
+    const f = filasCargaPeriodo[indiceMedidorSeleccionado];
+    const lectAct = parseFloat(document.getElementById('sel-lectura-actual').value);
+    if (!isNaN(lectAct) && f.lecturaAnteriorNum !== null && !isNaN(f.lecturaAnteriorNum)) {
+        document.getElementById('sel-consumo').value = lectAct - f.lecturaAnteriorNum;
     }
+}
+
+function aplicarMedicionSeleccionada() {
+    if (indiceMedidorSeleccionado < 0 || indiceMedidorSeleccionado >= filasCargaPeriodo.length) return;
+    const f = filasCargaPeriodo[indiceMedidorSeleccionado];
+
+    const fechaAct = String(document.getElementById('sel-fecha-actual').value || '').trim();
+    const lectActRaw = document.getElementById('sel-lectura-actual').value;
+    const consRaw = document.getElementById('sel-consumo').value;
+
+    const lectActNum = lectActRaw !== '' ? Number(lectActRaw) : NaN;
+    const consNum = consRaw !== '' ? Number(consRaw) : NaN;
+
+    if (isNaN(lectActNum) || isNaN(consNum)) {
+        alert("Ingresa una Lectura Actual y un Consumo válidos.");
+        return;
+    }
+
+    f.fechaActual = fechaAct;
+    f.lecturaActual = lectActNum;
+    f.consumo = consNum;
+    f.modificada = true;
+
+    renderizarTablaCargaMedidores();
+}
+
+function descargarLecturasGeoJSON() {
+    const geojson = {
+        type: "FeatureCollection",
+        name: "lecturas",
+        features: todasLasLecturas.map(prop => ({
+            type: "Feature",
+            properties: prop,
+            geometry: null
+        }))
+    };
+
+    const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: "application/geo+json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "lecturas.geojson";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
 }
 
 function refrescarSelectorPeriodos(cuotaActiva, anioActiva) {
@@ -966,63 +1181,60 @@ function refrescarSelectorPeriodos(cuotaActiva, anioActiva) {
     }
 }
 
-function descargarLecturasGeoJSON() {
-    const geojson = {
-        type: "FeatureCollection",
-        name: "lecturas",
-        features: todasLasLecturas.map(prop => ({
-            type: "Feature",
-            properties: prop,
-            geometry: null
-        }))
-    };
-
-    const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: "application/geo+json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = "lecturas.geojson";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-
-function guardarNuevaMedicion(event) {
-    event.preventDefault();
+function guardarYDescargarLoteMediciones() {
     if (!sesionMedicionesAutorizada) {
         mostrarVistaLoginMedicion();
         return;
     }
 
-    const padronRaw = document.getElementById('nm-padron').value.trim();
-    const padronNum = /^\d+$/.test(padronRaw) ? Number(padronRaw) : padronRaw;
-    const anio = Number(document.getElementById('nm-anio').value);
-    const cuota = Number(document.getElementById('nm-cuota').value);
-    const lectura = Number(document.getElementById('nm-lectura').value);
-    const consumo = Number(document.getElementById('nm-consumo').value);
-
-    const medidorObj = datosMedidores.find(f => f.properties && String(f.properties.Cuenta).trim() === padronRaw);
-    const esMuni = medidorObj && String(medidorObj.properties["Dep-Munic"] || "").toUpperCase() === "SI";
-
-    const nuevaProp = {
-        Padron: padronNum,
-        Ubicacion: document.getElementById('nm-ubicacion').value.trim(),
-        "Nro-Medidor": document.getElementById('nm-medidor').value.trim(),
-        Fecha: document.getElementById('nm-fecha').value.trim(),
-        "Liq-Año": anio,
-        "Liq-Cuota": cuota,
-        Lectura: lectura,
-        Consumo: consumo,
-        "Fecha Anterior": document.getElementById('nm-fecha-ant').value.trim()
-    };
-
-    if (esMuni) {
-        nuevaProp["Dep-Munic"] = "SI";
+    const modificadas = filasCargaPeriodo.filter(f => f.modificada && f.lecturaActual !== '' && f.consumo !== '');
+    if (modificadas.length === 0) {
+        alert("No hay mediciones nuevas o editadas para guardar. Selecciona un medidor, ingresa su lectura y haz clic en 'Guardar Fila'.");
+        return;
     }
 
-    todasLasLecturas.unshift(nuevaProp);
-    refrescarSelectorPeriodos(cuota, anio);
+    let cuotaUltima = null;
+    let anioUltima = null;
+
+    modificadas.forEach(f => {
+        const anio = Number(f.anio);
+        const cuota = Number(f.cuota);
+        cuotaUltima = cuota;
+        anioUltima = anio;
+
+        const idxExistente = todasLasLecturas.findIndex(r =>
+            String(r.Padron).trim() === f.padronStr &&
+            Number(r["Liq-Cuota"]) === cuota &&
+            Number(r[buscarClaveAnio(r)]) === anio
+        );
+
+        if (idxExistente >= 0) {
+            const existing = todasLasLecturas[idxExistente];
+            existing.Fecha = f.fechaActual;
+            existing.Lectura = Number(f.lecturaActual);
+            existing.Consumo = Number(f.consumo);
+            if (f.fechaAnterior && f.fechaAnterior !== '-') {
+                existing["Fecha Anterior"] = f.fechaAnterior;
+            }
+            if (f.esMuni) existing["Dep-Munic"] = "SI";
+        } else {
+            const nuevaProp = {
+                Padron: f.padronRaw,
+                Ubicacion: f.ubicacion,
+                "Nro-Medidor": f.nroMedidor,
+                Fecha: f.fechaActual,
+                "Liq-Año": anio,
+                "Liq-Cuota": cuota,
+                Lectura: Number(f.lecturaActual),
+                Consumo: Number(f.consumo),
+                "Fecha Anterior": f.fechaAnterior && f.fechaAnterior !== '-' ? f.fechaAnterior : ''
+            };
+            if (f.esMuni) nuevaProp["Dep-Munic"] = "SI";
+            todasLasLecturas.unshift(nuevaProp);
+        }
+    });
+
+    refrescarSelectorPeriodos(cuotaUltima, anioUltima);
     actualizarPuntosPorMes();
     descargarLecturasGeoJSON();
     cerrarModalNuevaMedicion();
@@ -1031,6 +1243,9 @@ function guardarNuevaMedicion(event) {
 window.abrirModalNuevaMedicion = abrirModalNuevaMedicion;
 window.cerrarModalNuevaMedicion = cerrarModalNuevaMedicion;
 window.validarLoginMedicion = validarLoginMedicion;
-window.autocompletarPorPadron = autocompletarPorPadron;
-window.calcularConsumoSugerido = calcularConsumoSugerido;
-window.guardarNuevaMedicion = guardarNuevaMedicion;
+window.cargarTodosMedidoresPeriodo = cargarTodosMedidoresPeriodo;
+window.renderizarTablaCargaMedidores = renderizarTablaCargaMedidores;
+window.seleccionarMedidorParaCarga = seleccionarMedidorParaCarga;
+window.recalcularConsumoSeleccionado = recalcularConsumoSeleccionado;
+window.aplicarMedicionSeleccionada = aplicarMedicionSeleccionada;
+window.guardarYDescargarLoteMediciones = guardarYDescargarLoteMediciones;
