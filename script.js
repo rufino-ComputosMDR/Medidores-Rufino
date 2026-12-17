@@ -272,6 +272,64 @@ function configurarBuscador() {
 // ==========================================
 // 4. FICHA DE MEDIDOR Y GRÁFICOS
 // ==========================================
+let registrosMedidorActual = [];
+let anioFiltroActual = "TODOS";
+
+function aplicarFiltroAnioGrafico(anioSeleccionado) {
+    anioFiltroActual = anioSeleccionado || "TODOS";
+    renderizarBotonesAnio();
+
+    if (!registrosMedidorActual || registrosMedidorActual.length === 0) {
+        if (miGrafico) miGrafico.destroy();
+        ultimoLabels = [];
+        ultimoDatos = [];
+        return;
+    }
+
+    const filtrados = anioFiltroActual === "TODOS"
+        ? registrosMedidorActual
+        : registrosMedidorActual.filter(r => String(r[buscarClaveAnio(r)]).trim() === String(anioFiltroActual).trim());
+
+    ultimoLabels = filtrados.map(r => {
+        const mesAnio = `${r["Liq-Cuota"]}/${String(r[buscarClaveAnio(r)] || "").slice(-2)}`;
+        const medidorCorto = r["Nro-Medidor"] ? `(M: ${r["Nro-Medidor"]})` : '(S/M)';
+        return `${mesAnio} ${medidorCorto}`;
+    });
+    ultimoDatos = filtrados.map(r => r.Consumo);
+
+    dibujarGrafico(ultimoLabels, ultimoDatos);
+
+    const modalMaxi = document.getElementById('modal-grafico-maxi');
+    if (modalMaxi && modalMaxi.style.display === 'flex') {
+        dibujarGraficoMaxi(ultimoLabels, ultimoDatos);
+    }
+}
+
+function renderizarBotonesAnio() {
+    const aniosSet = new Set();
+    (registrosMedidorActual || []).forEach(r => {
+        const a = String(r[buscarClaveAnio(r)] || "").trim();
+        if (a) aniosSet.add(a);
+    });
+    const aniosOrdenados = Array.from(aniosSet).sort((a, b) => Number(a) - Number(b));
+
+    const construirHtml = () => {
+        if (aniosOrdenados.length === 0) return '';
+        let btns = `<button type="button" class="btn-filtro-anio ${anioFiltroActual === 'TODOS' ? 'activo' : ''}" onclick="aplicarFiltroAnioGrafico('TODOS')">Todos</button>`;
+        aniosOrdenados.forEach(anio => {
+            const act = String(anioFiltroActual) === String(anio) ? 'activo' : '';
+            btns += `<button type="button" class="btn-filtro-anio ${act}" onclick="aplicarFiltroAnioGrafico('${anio}')">${anio}</button>`;
+        });
+        return btns;
+    };
+
+    const htmlBtns = construirHtml();
+    const contFicha = document.getElementById('filtro-anio-ficha');
+    const contMaxi = document.getElementById('filtro-anio-maxi');
+    if (contFicha) contFicha.innerHTML = htmlBtns;
+    if (contMaxi) contMaxi.innerHTML = htmlBtns;
+}
+
 function mostrarFicha(prop) {
     document.getElementById('ficha-medidor').style.display = 'block';
     const idCuenta = String(prop.Cuenta).trim();
@@ -315,6 +373,9 @@ function mostrarFicha(prop) {
     }
 
     if (registrosIndiv.length === 0) {
+        registrosMedidorActual = [];
+        anioFiltroActual = "TODOS";
+        renderizarBotonesAnio();
         if (miGrafico) miGrafico.destroy();
         document.getElementById('indicador-tendencia').innerHTML = '';
         ultimoLabels = [];
@@ -326,6 +387,9 @@ function mostrarFicha(prop) {
         const keyA = buscarClaveAnio(a);
         return a[keyA] - b[keyA] || a["Liq-Cuota"] - b["Liq-Cuota"];
     });
+
+    registrosMedidorActual = registrosIndiv;
+    anioFiltroActual = "TODOS";
 
     const el = document.getElementById('indicador-tendencia');
     if (registrosIndiv.length >= 2) {
@@ -357,14 +421,7 @@ function mostrarFicha(prop) {
         el.innerHTML = '';
     }
 
-    ultimoLabels = registrosIndiv.map(r => {
-        const mesAnio = `${r["Liq-Cuota"]}/${String(r[buscarClaveAnio(r)] || "").slice(-2)}`;
-        const medidorCorto = r["Nro-Medidor"] ? `(M: ${r["Nro-Medidor"]})` : '(S/M)';
-        return `${mesAnio} ${medidorCorto}`;
-    });
-    ultimoDatos = registrosIndiv.map(r => r.Consumo);
-    
-    dibujarGrafico(ultimoLabels, ultimoDatos);
+    aplicarFiltroAnioGrafico("TODOS");
 }
 
 function dibujarGrafico(labels, datos) {
@@ -398,8 +455,57 @@ function dibujarGrafico(labels, datos) {
     });
 }
 
+function dibujarGraficoMaxi(labels, datos) {
+    const ctxMaxi = document.getElementById('canvasGraficoMaxi').getContext('2d');
+    if (miGraficoMaxi) miGraficoMaxi.destroy();
+
+    const maxVal = Math.max(...datos, 10);
+
+    miGraficoMaxi = new Chart(ctxMaxi, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Consumo Mensual (kWh)',
+                data: datos,
+                backgroundColor: 'rgba(41, 128, 185, 0.8)',
+                borderColor: '#2980b9',
+                borderWidth: 1.5,
+                borderRadius: 6,
+                datalabels: {
+                    anchor: 'end',
+                    align: 'top',
+                    font: { size: 11, weight: 'bold' },
+                    color: '#2c3e50',
+                    formatter: function(value) { return parseInt(value || 0).toLocaleString() + " kWh"; }
+                }
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                datalabels: { display: true }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    suggestedMax: maxVal + (maxVal * 0.25),
+                    grid: { color: '#f2f4f4' },
+                    ticks: { font: { size: 10 }, color: '#7f8c8d' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 10, weight: '600' }, color: '#34495e' }
+                }
+            }
+        }
+    });
+}
+
 function abrirMaxiGrafico() {
-    if (!ultimoLabels || ultimoLabels.length === 0) return; 
+    if (!registrosMedidorActual || registrosMedidorActual.length === 0) return; 
     
     document.getElementById('modal-grafico-maxi').style.display = 'flex';
     
@@ -421,52 +527,8 @@ function abrirMaxiGrafico() {
         obsDestino.style.display = 'none';
     }
 
-    const ctxMaxi = document.getElementById('canvasGraficoMaxi').getContext('2d');
-    if (miGraficoMaxi) miGraficoMaxi.destroy();
-
-    const maxVal = Math.max(...ultimoDatos, 10);
-    
-    miGraficoMaxi = new Chart(ctxMaxi, {
-        type: 'bar',
-        data: {
-            labels: ultimoLabels,
-            datasets: [{
-                label: 'Consumo Mensual (kWh)',
-                data: ultimoDatos,
-                backgroundColor: 'rgba(41, 128, 185, 0.8)',
-                borderColor: '#2980b9',
-                borderWidth: 1.5,
-                borderRadius: 6,
-                datalabels: { 
-                    anchor: 'end', 
-                    align: 'top', 
-                    font: { size: 11, weight: 'bold' }, 
-                    color: '#2c3e50',
-                    formatter: function(value) { return parseInt(value || 0).toLocaleString() + " kWh"; }
-                }
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { 
-                legend: { display: false }, 
-                datalabels: { display: true } 
-            },
-            scales: {
-                y: { 
-                    beginAtZero: true, 
-                    suggestedMax: maxVal + (maxVal * 0.25), 
-                    grid: { color: '#f2f4f4' }, 
-                    ticks: { font: { size: 10 }, color: '#7f8c8d' } 
-                },
-                x: { 
-                    grid: { display: false }, 
-                    ticks: { font: { size: 10, weight: '600' }, color: '#34495e' } 
-                }
-            }
-        }
-    });
+    renderizarBotonesAnio();
+    dibujarGraficoMaxi(ultimoLabels, ultimoDatos);
 }
 
 function cerrarMaxiGrafico() {
@@ -787,6 +849,7 @@ window.toggleFiltroMunicipal = toggleFiltroMunicipal;
 window.actualizarPuntosPorMes = actualizarPuntosPorMes;
 window.abrirMaxiGrafico = abrirMaxiGrafico;
 window.cerrarMaxiGrafico = cerrarMaxiGrafico;
+window.aplicarFiltroAnioGrafico = aplicarFiltroAnioGrafico;
 // ==========================================
 // 7. CARGA POR PERÍODO Y SELECCIÓN DE MEDIDORES
 // ==========================================
